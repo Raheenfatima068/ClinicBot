@@ -40,7 +40,7 @@ function ResetPasswordForm() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8001/auth/password-reset/confirm",
+        `${process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8001"}/auth/password-reset/confirm`,
         {
           method: "POST",
           headers: {

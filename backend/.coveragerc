@@ -1,0 +1,17 @@
+[run]
+source = .
+omit =
+    tests/*
+    venv/*
+    .venv/*
+    assign_sessions.py
+    check_test_db.py
+    create_admin.py
+    create_pharmacist.py
+    create_test_db.py
+    generate_qr.py
+    reset_doctor_password.py
+
+[report]
+skip_covered = True
+show_missing = True

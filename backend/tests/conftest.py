@@ -41,12 +41,23 @@ from main import app
 
 
 # ---------------------------------------------------------
-# Create test database tables
+# Create test database tables and apply schema updates
 # ---------------------------------------------------------
 
 @pytest.fixture(scope="session", autouse=True)
 def create_test_tables():
+
+    # Create tables that do not exist.
     Base.metadata.create_all(bind=engine)
+
+    # Add structured_data to an existing clinical_summaries table.
+    with engine.begin() as connection:
+        connection.execute(
+            text("""
+                ALTER TABLE clinical_summaries
+                ADD COLUMN IF NOT EXISTS structured_data JSONB
+            """)
+        )
 
     yield
 

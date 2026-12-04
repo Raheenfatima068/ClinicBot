@@ -1,5 +1,6 @@
 
 "use client";
+import Logo from "@/components/Logo";
 
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -36,7 +37,7 @@ export default function PatientRegisterPage() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8001/auth/register",
+        `${process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8001"}/auth/register`,
         {
           method: "POST",
           headers: {
@@ -77,40 +78,28 @@ export default function PatientRegisterPage() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50">
+    <main className="min-h-screen bg-[#F0FDFA]">
       <div className="grid min-h-screen lg:grid-cols-2">
 
-        {/* Branding Panel */}
-        <section className="relative hidden overflow-hidden bg-slate-900 lg:flex">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(45,212,191,0.18),_transparent_45%)]" />
+        {/* ================= BRANDING PANEL ================= */}
+        <section className="relative hidden overflow-hidden bg-[#0F172A] lg:flex">
+
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(20,184,166,0.20),_transparent_45%)]" />
 
           <div className="absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-teal-400/10 blur-3xl" />
+
+          <div className="absolute -right-32 top-1/2 h-80 w-80 rounded-full bg-teal-500/10 blur-3xl" />
 
           <div className="relative z-10 flex w-full flex-col justify-between p-12 xl:p-16">
 
             {/* Logo */}
-            <div>
-              <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-400 text-xl font-bold text-slate-900 shadow-lg">
-                  C
-                </div>
-
-                <div>
-                  <h1 className="text-xl font-bold tracking-tight text-white">
-                    ClinicBot
-                  </h1>
-
-                  <p className="text-xs text-slate-400">
-                    Clinical Intake Agent
-                  </p>
-                </div>
-              </div>
-            </div>
+            <Logo size={48} light subtitle="Clinical Intake Agent" />
 
             {/* Main Content */}
             <div className="max-w-xl">
 
-              <div className="mb-6 inline-flex items-center rounded-full border border-teal-400/20 bg-teal-400/10 px-4 py-2 text-sm font-medium text-teal-300">
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-teal-400/20 bg-teal-400/10 px-4 py-2 text-sm font-medium text-teal-300">
+                <span className="h-2 w-2 rounded-full bg-teal-400" />
                 Patient Portal
               </div>
 
@@ -128,10 +117,10 @@ export default function PatientRegisterPage() {
               </p>
 
               {/* Features */}
-              <div className="mt-10 space-y-5">
+              <div className="mt-10 space-y-6">
 
                 <div className="flex items-start gap-4">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/5 text-teal-300">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-teal-400/10 bg-white/5 text-lg text-teal-300">
                     ✓
                   </div>
 
@@ -140,14 +129,14 @@ export default function PatientRegisterPage() {
                       Simple Registration
                     </h3>
 
-                    <p className="mt-1 text-sm text-slate-500">
+                    <p className="mt-1 text-sm leading-6 text-slate-400">
                       Create your patient account in just a few steps.
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/5 text-teal-300">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-teal-400/10 bg-white/5 text-lg text-teal-300">
                     ✓
                   </div>
 
@@ -156,14 +145,14 @@ export default function PatientRegisterPage() {
                       Guided Intake
                     </h3>
 
-                    <p className="mt-1 text-sm text-slate-500">
+                    <p className="mt-1 text-sm leading-6 text-slate-400">
                       Answer simple questions about your health concern.
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/5 text-teal-300">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-teal-400/10 bg-white/5 text-lg text-teal-300">
                     ✓
                   </div>
 
@@ -172,7 +161,7 @@ export default function PatientRegisterPage() {
                       Doctor Review
                     </h3>
 
-                    <p className="mt-1 text-sm text-slate-500">
+                    <p className="mt-1 text-sm leading-6 text-slate-400">
                       Your information can be reviewed by your healthcare
                       professional.
                     </p>
@@ -183,25 +172,26 @@ export default function PatientRegisterPage() {
             </div>
 
             {/* Footer */}
-            <div className="text-sm text-slate-500">
+            <div className="text-xs leading-5 text-slate-500">
               © 2026 ClinicBot · Clinical Intake & Documentation Portal
             </div>
+
           </div>
         </section>
 
-        {/* Registration Form */}
-        <section className="flex items-center justify-center px-6 py-12 sm:px-10 lg:px-16">
+        {/* ================= REGISTRATION SECTION ================= */}
+        <section className="flex min-h-screen items-center justify-center px-5 py-12 sm:px-10 lg:px-16">
 
           <div className="w-full max-w-md">
 
             {/* Mobile Branding */}
             <div className="mb-10 flex items-center gap-3 lg:hidden">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-900 text-xl font-bold text-white">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0F766E] text-xl font-bold text-white shadow-lg shadow-teal-900/10">
                 C
               </div>
 
               <div>
-                <h1 className="text-xl font-bold text-slate-900">
+                <h1 className="text-xl font-bold text-[#0F172A]">
                   ClinicBot
                 </h1>
 
@@ -213,23 +203,38 @@ export default function PatientRegisterPage() {
 
             {/* Heading */}
             <div className="mb-8">
-              <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-teal-600">
-                Patient Portal
-              </p>
 
-              <h2 className="text-3xl font-bold tracking-tight text-slate-900">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-teal-50 px-3 py-1.5 text-xs font-semibold text-[#0F766E]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#0F766E]" />
+                PATIENT PORTAL
+              </div>
+
+              <h2 className="text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl">
                 Create your account
               </h2>
 
-              <p className="mt-2 text-sm leading-6 text-slate-500">
+              <p className="mt-3 text-sm leading-6 text-slate-500">
                 Register to begin your pre-consultation intake.
               </p>
             </div>
 
-            {/* Form Card */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-7 shadow-xl shadow-slate-200/50 sm:p-8">
+            {/* Registration Card */}
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xl shadow-slate-900/[0.04] sm:p-8">
 
-              <form onSubmit={handleRegister} className="space-y-5">
+              <div className="mb-7">
+                <h3 className="text-lg font-bold text-[#0F172A]">
+                  Patient registration
+                </h3>
+
+                <p className="mt-1 text-sm text-slate-500">
+                  Enter your details to create an account.
+                </p>
+              </div>
+
+              <form
+                onSubmit={handleRegister}
+                className="space-y-5"
+              >
 
                 {/* Full Name */}
                 <div>
@@ -244,11 +249,13 @@ export default function PatientRegisterPage() {
                     id="fullName"
                     type="text"
                     value={fullName}
-                    onChange={(event) => setFullName(event.target.value)}
+                    onChange={(event) =>
+                      setFullName(event.target.value)
+                    }
                     placeholder="Enter your full name"
                     autoComplete="name"
                     required
-                    className="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:bg-white focus:ring-4 focus:ring-teal-500/10"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-[#0F766E] focus:bg-white focus:ring-4 focus:ring-teal-500/10"
                   />
                 </div>
 
@@ -265,11 +272,13 @@ export default function PatientRegisterPage() {
                     id="email"
                     type="email"
                     value={email}
-                    onChange={(event) => setEmail(event.target.value)}
+                    onChange={(event) =>
+                      setEmail(event.target.value)
+                    }
                     placeholder="you@example.com"
                     autoComplete="email"
                     required
-                    className="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:bg-white focus:ring-4 focus:ring-teal-500/10"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-[#0F766E] focus:bg-white focus:ring-4 focus:ring-teal-500/10"
                   />
                 </div>
 
@@ -286,11 +295,13 @@ export default function PatientRegisterPage() {
                     id="password"
                     type="password"
                     value={password}
-                    onChange={(event) => setPassword(event.target.value)}
+                    onChange={(event) =>
+                      setPassword(event.target.value)
+                    }
                     placeholder="Create a password"
                     autoComplete="new-password"
                     required
-                    className="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:bg-white focus:ring-4 focus:ring-teal-500/10"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-[#0F766E] focus:bg-white focus:ring-4 focus:ring-teal-500/10"
                   />
 
                   <p className="mt-2 text-xs text-slate-400">
@@ -317,13 +328,16 @@ export default function PatientRegisterPage() {
                     placeholder="Re-enter your password"
                     autoComplete="new-password"
                     required
-                    className="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:bg-white focus:ring-4 focus:ring-teal-500/10"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-[#0F766E] focus:bg-white focus:ring-4 focus:ring-teal-500/10"
                   />
                 </div>
 
-                {/* Error */}
+                {/* Error Message */}
                 {error && (
-                  <div className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3.5">
+                  <div
+                    role="alert"
+                    className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3.5"
+                  >
                     <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-red-100 text-xs font-bold text-red-600">
                       !
                     </div>
@@ -334,9 +348,12 @@ export default function PatientRegisterPage() {
                   </div>
                 )}
 
-                {/* Success */}
+                {/* Success Message */}
                 {success && (
-                  <div className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3.5">
+                  <div
+                    role="status"
+                    className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3.5"
+                  >
                     <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-bold text-emerald-600">
                       ✓
                     </div>
@@ -347,11 +364,11 @@ export default function PatientRegisterPage() {
                   </div>
                 )}
 
-                {/* Submit */}
+                {/* Submit Button */}
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex w-full items-center justify-center rounded-xl bg-slate-900 px-4 py-3.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/10 transition hover:bg-slate-800 focus:outline-none focus:ring-4 focus:ring-slate-900/10 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex w-full items-center justify-center rounded-xl bg-[#0F766E] px-4 py-3.5 text-sm font-semibold text-white shadow-lg shadow-teal-900/10 transition-all hover:bg-[#115E59] hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-teal-500/20 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {loading ? (
                     <span className="flex items-center gap-2">
@@ -367,6 +384,7 @@ export default function PatientRegisterPage() {
 
               {/* Login Link */}
               <div className="mt-7 border-t border-slate-100 pt-6 text-center">
+
                 <p className="text-sm text-slate-500">
                   Already have an account?
                 </p>
@@ -374,12 +392,12 @@ export default function PatientRegisterPage() {
                 <button
                   type="button"
                   onClick={() => router.push("/patient/login")}
-                  className="mt-2 text-sm font-semibold text-teal-600 transition hover:text-teal-700"
+                  className="mt-2 text-sm font-semibold text-[#0F766E] transition hover:text-[#115E59]"
                 >
                   Sign in to Patient Portal →
                 </button>
-              </div>
 
+              </div>
             </div>
 
             {/* Disclaimer */}
@@ -388,11 +406,11 @@ export default function PatientRegisterPage() {
               replace professional clinical judgment.
             </p>
 
-            {/* Back */}
+            {/* Back Button */}
             <button
               type="button"
               onClick={() => router.push("/patient")}
-              className="mx-auto mt-5 block text-xs font-medium text-slate-400 transition hover:text-slate-600"
+              className="mx-auto mt-5 block text-xs font-medium text-slate-500 transition hover:text-[#0F766E]"
             >
               ← Back to Patient Portal
             </button>
@@ -403,4 +421,3 @@ export default function PatientRegisterPage() {
     </main>
   );
 }
-
