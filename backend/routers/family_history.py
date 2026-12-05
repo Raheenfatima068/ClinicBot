@@ -1,4 +1,5 @@
 
+from fastapi import Query
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
@@ -29,9 +30,9 @@ ALLOWED_FAMILY_CONDITIONS = {
 @router.post("/sessions/{session_id}/family-history")
 def add_family_history(
     session_id: int,
-    condition_name: str,
-    relationship_to_patient: str | None = None,
-    details: str | None = None,
+    condition_name: str = Query(..., min_length=1, max_length=100),
+    relationship_to_patient: str | None = Query(None, max_length=50),
+    details: str | None = Query(None, max_length=1000),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):

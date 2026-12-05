@@ -1,6 +1,7 @@
 
 import logging
 
+from fastapi import Query
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.encoders import jsonable_encoder
 from sqlalchemy.orm import Session
@@ -148,8 +149,8 @@ def find_suitable_doctor(
 
 @router.post("/sessions")
 def create_intake_session(
-    chief_complaint: str | None = None,
-    symptom_duration: str | None = None,
+    chief_complaint: str | None = Query(None, max_length=500),
+    symptom_duration: str | None = Query(None, max_length=100),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):

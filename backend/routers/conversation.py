@@ -1,4 +1,5 @@
 
+from fastapi import Query
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
@@ -272,8 +273,8 @@ def get_next_question(
 @router.post("/sessions/{session_id}/answer")
 def submit_answer(
     session_id: int,
-    answer: str,
-    field: str | None = None,
+    answer: str = Query(..., min_length=1, max_length=2000),
+    field: str | None = Query(None, max_length=50),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
