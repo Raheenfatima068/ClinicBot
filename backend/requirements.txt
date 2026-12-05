@@ -6,7 +6,7 @@ argon2-cffi-bindings==26.1.0
 cffi==2.1.1
 click==8.5.0
 cryptography==50.0.1
-dnspython==2.8.0
+dnspython==2.9.2
 ecdsa==0.19.2
 email-validator==2.3.0
 fastapi==0.141.1
@@ -40,7 +40,7 @@ Pillow==13.0.0
 
 # API integration testing
 httpx==0.28.1
-pytest==9.0.2
+pytest==9.0.3
 pytest-mock==3.15.1
 reportlab==5.1.0
 google-genai==3.3.0
