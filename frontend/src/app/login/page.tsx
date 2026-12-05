@@ -22,6 +22,7 @@ type LoginResponse = {
 const API_URL =
   process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8001";
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 async function readApiResponse(response: Response): Promise<any> {
   const responseText = await response.text();
 

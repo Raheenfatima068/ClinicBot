@@ -47,6 +47,7 @@ export default function VerifyPrescriptionPage() {
   // does not exist while Next.js renders on the server.
   useEffect(() => {
     try {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setPharmacistToken(localStorage.getItem("pharmacist_access_token"));
     } catch {
       setPharmacistToken(null);
