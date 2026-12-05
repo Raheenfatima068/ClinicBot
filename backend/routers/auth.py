@@ -8,7 +8,7 @@ import secrets
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlencode
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, EmailStr, Field, field_validator
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
@@ -27,6 +27,7 @@ from auth import (
     create_access_token,
 )
 from dependencies import get_current_user
+from services import login_limiter
 
 
 logger = logging.getLogger(__name__)
@@ -179,10 +180,22 @@ def register_user(
 
 @router.post("/login", response_model=TokenResponse)
 def login_user(
+    request: Request,
     user_data: UserLogin,
     db: Session = Depends(get_db),
 ):
     email = str(user_data.email).strip().lower()
+
+    limiter_key = login_limiter.make_key(
+        email, request.client.host if request.client else "unknown"
+    )
+    wait = login_limiter.retry_after(limiter_key)
+    if wait > 0:
+        raise HTTPException(
+            status_code=429,
+            detail="Too many failed login attempts. Try again later.",
+            headers={"Retry-After": str(wait)},
+        )
 
     user = (
         db.query(User)
@@ -194,10 +207,13 @@ def login_user(
         user_data.password,
         user.password_hash,
     ):
+        login_limiter.record_failure(limiter_key)
         raise HTTPException(
             status_code=401,
             detail="Invalid email or password",
         )
+
+    login_limiter.reset(limiter_key)
 
     if user.tenant_id is None:
         raise HTTPException(
@@ -216,7 +232,7 @@ def login_user(
 
     return {
         "access_token": access_token,
-        "token_type": "bearer",
+        "token_type": "bearer",  # nosec B105
     }
 
 

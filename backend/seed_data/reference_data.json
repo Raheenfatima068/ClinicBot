@@ -1,0 +1,126 @@
+{
+  "brands": [
+    {
+      "brand_name": "Panadol",
+      "ingredient": "paracetamol",
+      "form": "tablet",
+      "source_note": "verify on DRAP index"
+    },
+    {
+      "brand_name": "Calpol",
+      "ingredient": "paracetamol",
+      "form": "suspension",
+      "source_note": "verify on DRAP index"
+    },
+    {
+      "brand_name": "Brufen",
+      "ingredient": "ibuprofen",
+      "form": "tablet",
+      "source_note": "verify on DRAP index"
+    },
+    {
+      "brand_name": "Augmentin",
+      "ingredient": "amoxicillin + clavulanic acid",
+      "form": "tablet",
+      "source_note": "verify on DRAP index"
+    },
+    {
+      "brand_name": "Amoxil",
+      "ingredient": "amoxicillin",
+      "form": "capsule",
+      "source_note": "verify on DRAP index"
+    },
+    {
+      "brand_name": "Zithromax",
+      "ingredient": "azithromycin",
+      "form": "tablet",
+      "source_note": "verify on DRAP index"
+    },
+    {
+      "brand_name": "Flagyl",
+      "ingredient": "metronidazole",
+      "form": "tablet",
+      "source_note": "verify on DRAP index"
+    },
+    {
+      "brand_name": "Ventolin",
+      "ingredient": "salbutamol",
+      "form": "inhaler",
+      "source_note": "verify on DRAP index"
+    },
+    {
+      "brand_name": "Risek",
+      "ingredient": "omeprazole",
+      "form": "capsule",
+      "source_note": "verify on DRAP index"
+    },
+    {
+      "brand_name": "Zyrtec",
+      "ingredient": "cetirizine",
+      "form": "tablet",
+      "source_note": "verify on DRAP index"
+    },
+    {
+      "brand_name": "Motilium",
+      "ingredient": "domperidone",
+      "form": "tablet",
+      "source_note": "verify on DRAP index"
+    },
+    {
+      "brand_name": "Disprin",
+      "ingredient": "aspirin",
+      "form": "tablet",
+      "source_note": "verify on DRAP index"
+    }
+  ],
+  "conditions": [
+    {
+      "condition_label": "Fever or mild pain",
+      "keywords": "fever, headache, body ache",
+      "ingredient": "paracetamol",
+      "note": "Dose depends on age and weight",
+      "reviewed_by": "TEST ONLY - not clinically reviewed",
+      "reviewed_at": "2026-12-03T10:29:17.521295+05:00"
+    },
+    {
+      "condition_label": "Acid reflux or gastritis",
+      "keywords": "acidity, heartburn, gastritis, reflux",
+      "ingredient": "omeprazole",
+      "note": null,
+      "reviewed_by": "TEST ONLY - not clinically reviewed",
+      "reviewed_at": "2026-12-03T10:29:17.521295+05:00"
+    },
+    {
+      "condition_label": "Wheeze or asthma symptoms",
+      "keywords": "wheeze, wheezing, asthma",
+      "ingredient": "salbutamol",
+      "note": "Assess breathing difficulty urgently",
+      "reviewed_by": "TEST ONLY - not clinically reviewed",
+      "reviewed_at": "2026-12-03T10:29:17.521295+05:00"
+    },
+    {
+      "condition_label": "Allergic rhinitis",
+      "keywords": "sneezing, runny nose, nasal allergy",
+      "ingredient": "cetirizine",
+      "note": null,
+      "reviewed_by": "TEST ONLY - not clinically reviewed",
+      "reviewed_at": "2026-12-03T10:29:17.521295+05:00"
+    },
+    {
+      "condition_label": "Suspected bacterial infection",
+      "keywords": "throat infection, ear pain, urinary infection",
+      "ingredient": "amoxicillin",
+      "note": "Doctor decides if bacterial",
+      "reviewed_by": "TEST ONLY - not clinically reviewed",
+      "reviewed_at": "2026-12-03T10:29:17.521295+05:00"
+    },
+    {
+      "condition_label": "Suspected bacterial infection",
+      "keywords": "throat infection, ear pain, urinary infection",
+      "ingredient": "amoxicillin + clavulanic acid",
+      "note": "Doctor decides if bacterial",
+      "reviewed_by": "TEST ONLY - not clinically reviewed",
+      "reviewed_at": "2026-12-03T10:29:17.521295+05:00"
+    }
+  ]
+}

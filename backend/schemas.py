@@ -110,3 +110,26 @@ class BulkClinicalSummaryReview(BaseModel):
         if value is not None:
             return value.strip()
         return value
+class PrescriptionItemIn(BaseModel):
+    medication_name: str = Field(min_length=1, max_length=200)
+    dosage: str | None = Field(default=None, max_length=100)
+    frequency: str | None = Field(default=None, max_length=100)
+    duration: str | None = Field(default=None, max_length=100)
+    instructions: str | None = Field(default=None, max_length=500)
+
+    @field_validator("medication_name")
+    @classmethod
+    def clean_name(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("Medication name cannot be empty.")
+        return value
+
+
+class PrescriptionCheckRequest(BaseModel):
+    items: list[PrescriptionItemIn] = Field(min_length=1, max_length=20)
+
+
+class PrescriptionCreate(PrescriptionCheckRequest):
+    general_advice: str | None = Field(default=None, max_length=2000)
+    acknowledge_warnings: bool = False

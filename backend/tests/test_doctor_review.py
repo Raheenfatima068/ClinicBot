@@ -26,6 +26,7 @@ def make_test_setup(
         summary="Test clinical summary",
         review_status=current_status,
         doctor_notes=None,
+        structured_data=None,        # <-- add this line
         created_at=datetime(2026, 10, 1),
         updated_at=None,
     )
@@ -193,3 +194,69 @@ def test_missing_clinical_summary_returns_404():
 
     assert exc_info.value.status_code == 404
     db.commit.assert_not_called()
+def test_status_change_is_logged():
+    db, doctor, summary = make_test_setup()
+
+    request = ClinicalSummaryReview(
+        review_status="reviewed",
+        doctor_notes="Reviewed.",
+    )
+    review_doctor_session(
+        session_id=10,
+        review_data=request,
+        current_user=doctor,
+        db=db,
+    )
+
+    logged = db.add.call_args[0][0]
+    assert logged.old_status == "pending"
+    assert logged.new_status == "reviewed"
+    assert logged.changed_by_user_id == doctor.id
+
+
+def test_keyword_fallback_is_labelled_fallback():
+    from routers.doctor import serialize_clinical_summary
+
+    summary = SimpleNamespace(
+        id=1,
+        summary="AI SUMMARY UNAVAILABLE - FALLBACK DRAFT\n\nSubjective: ...",
+        structured_data={
+            "overall_severity": "unknown",
+            "red_flags": [{"description": "Chest pain reported"}],
+            "source": "keyword_check",
+        },
+        generation_status="completed",
+        review_status="pending",
+        doctor_notes=None,
+        created_at=None,
+        updated_at=None,
+    )
+
+    result = serialize_clinical_summary(summary)
+    assert result["fallback_used"] is True
+    assert result["ai_generated"] is False
+    assert result["structured_data"] is not None
+
+
+def test_real_ai_summary_is_not_labelled_fallback():
+    from routers.doctor import serialize_clinical_summary
+
+    summary = SimpleNamespace(
+        id=2,
+        summary="AI-GENERATED DRAFT - REQUIRES DOCTOR REVIEW\n\nSubjective: ...",
+        structured_data={
+            "overall_severity": "unknown",
+            "red_flags": [],
+            "findings": [],
+            "soap": {},
+        },
+        generation_status="completed",
+        review_status="pending",
+        doctor_notes=None,
+        created_at=None,
+        updated_at=None,
+    )
+
+    result = serialize_clinical_summary(summary)
+    assert result["fallback_used"] is False
+    assert result["ai_generated"] is True

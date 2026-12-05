@@ -1,4 +1,5 @@
 
+from fastapi import Query
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
@@ -60,8 +61,8 @@ def get_patient_session(
 @router.post("/sessions/{session_id}/allergies")
 def add_allergy(
     session_id: int,
-    allergen: str,
-    reaction: str | None = None,
+    allergen: str = Query(..., min_length=1, max_length=100),
+    reaction: str | None = Query(None, max_length=500),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):

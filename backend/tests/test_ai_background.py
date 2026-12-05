@@ -8,6 +8,31 @@ from routers import ai
 
 
 # ==================================================
+# TEST STRUCTURED DATA
+# ==================================================
+
+SAMPLE_STRUCTURED_DATA = {
+    "overall_severity": "moderate",
+    "red_flags": [],
+    "findings": [
+        {
+            "point": "Patient reports headache",
+            "severity": "moderate",
+            "red_flag": False,
+            "evidence": "Headache for two days",
+            "source_question": "chief_complaint",
+        }
+    ],
+    "soap": {
+        "subjective": "Patient reports headache for two days.",
+        "objective": "No objective examination findings provided.",
+        "assessment": "Headache reported by patient.",
+        "plan": "Requires doctor review.",
+    },
+}
+
+
+# ==================================================
 # BACKGROUND GENERATION TEST SETUP
 # ==================================================
 
@@ -18,6 +43,7 @@ def make_background_setup():
         id=20,
         intake_session_id=10,
         summary="Old summary",
+        structured_data={"old": "data"},
         generation_status="pending",
         review_status="reviewed",
         doctor_notes="Old doctor notes",
@@ -83,21 +109,32 @@ def test_background_generation_saves_successful_summary(monkeypatch):
 
     monkeypatch.setattr(ai, "SessionLocal", lambda: db)
 
-    generate_mock = Mock(
-        return_value=(
+    generated_result = {
+        "summary": (
             "AI-GENERATED DRAFT - REQUIRES DOCTOR REVIEW\n"
             "Subjective: Patient reports headache for two days."
-        )
-    )
+        ),
+        "structured_data": SAMPLE_STRUCTURED_DATA,
+        "ai_generated": True,
+    }
 
-    monkeypatch.setattr(ai, "generate_soap_summary", generate_mock)
+    generate_mock = Mock(return_value=generated_result)
+
+    monkeypatch.setattr(
+        ai,
+        "generate_clinical_summary",
+        generate_mock,
+    )
 
     ai.generate_summary_in_background(10, 20)
 
     assert summary.generation_status == "completed"
     assert summary.review_status == "pending"
     assert summary.doctor_notes is None
+
     assert "Patient reports headache" in summary.summary
+
+    assert summary.structured_data == SAMPLE_STRUCTURED_DATA
 
     generate_mock.assert_called_once_with(
         chief_complaint="Headache",
@@ -122,10 +159,16 @@ def test_background_generation_saves_fallback_as_completed(monkeypatch):
         "Patient reports headache for two days."
     )
 
+    generated_result = {
+        "summary": fallback,
+        "structured_data": None,
+        "ai_generated": False,
+    }
+
     monkeypatch.setattr(
         ai,
-        "generate_soap_summary",
-        lambda **kwargs: fallback,
+        "generate_clinical_summary",
+        Mock(return_value=generated_result),
     )
 
     ai.generate_summary_in_background(10, 20)
@@ -133,6 +176,7 @@ def test_background_generation_saves_fallback_as_completed(monkeypatch):
     assert summary.generation_status == "completed"
     assert summary.review_status == "pending"
     assert ai.is_fallback_summary(summary.summary) is True
+    assert summary.structured_data is None
 
     db.commit.assert_called_once()
     db.close.assert_called_once()
@@ -147,7 +191,7 @@ def test_background_generation_marks_failure_when_service_raises(
 
     monkeypatch.setattr(
         ai,
-        "generate_soap_summary",
+        "generate_clinical_summary",
         Mock(side_effect=RuntimeError("Gemini service failed")),
     )
 
@@ -157,6 +201,7 @@ def test_background_generation_marks_failure_when_service_raises(
     assert summary.summary == ai.FAILED_SUMMARY_TEXT
     assert summary.review_status == "pending"
     assert summary.doctor_notes is None
+    assert summary.structured_data is None
 
     db.rollback.assert_called_once()
     assert db.commit.call_count == 1
@@ -173,14 +218,21 @@ def test_background_generation_handles_missing_intake_session(
     monkeypatch.setattr(ai, "SessionLocal", lambda: db)
 
     generate_mock = Mock()
-    monkeypatch.setattr(ai, "generate_soap_summary", generate_mock)
+
+    monkeypatch.setattr(
+        ai,
+        "generate_clinical_summary",
+        generate_mock,
+    )
 
     ai.generate_summary_in_background(10, 20)
 
     assert summary.generation_status == "failed"
     assert summary.summary == ai.FAILED_SUMMARY_TEXT
+    assert summary.structured_data is None
 
     generate_mock.assert_not_called()
+
     db.commit.assert_called_once()
     db.close.assert_called_once()
 
@@ -195,12 +247,47 @@ def test_background_generation_handles_missing_clinical_summary(
     monkeypatch.setattr(ai, "SessionLocal", lambda: db)
 
     generate_mock = Mock()
-    monkeypatch.setattr(ai, "generate_soap_summary", generate_mock)
+
+    monkeypatch.setattr(
+        ai,
+        "generate_clinical_summary",
+        generate_mock,
+    )
 
     ai.generate_summary_in_background(10, 20)
 
     generate_mock.assert_not_called()
+
     db.commit.assert_not_called()
+    db.close.assert_called_once()
+
+
+def test_background_generation_rejects_invalid_structured_data(
+    monkeypatch,
+):
+    db, records, summary = make_background_setup()
+
+    monkeypatch.setattr(ai, "SessionLocal", lambda: db)
+
+    monkeypatch.setattr(
+        ai,
+        "generate_clinical_summary",
+        Mock(
+            return_value={
+                "summary": "A valid readable summary.",
+                "structured_data": ["invalid", "json"],
+                "ai_generated": True,
+            }
+        ),
+    )
+
+    ai.generate_summary_in_background(10, 20)
+
+    assert summary.generation_status == "failed"
+    assert summary.summary == ai.FAILED_SUMMARY_TEXT
+    assert summary.structured_data is None
+
+    db.rollback.assert_called_once()
     db.close.assert_called_once()
 
 
@@ -235,6 +322,7 @@ def test_pending_summary_does_not_schedule_duplicate_task(monkeypatch):
         id=20,
         intake_session_id=10,
         summary="Generation in progress",
+        structured_data=None,
         generation_status="pending",
         review_status="pending",
         doctor_notes=None,
@@ -274,6 +362,7 @@ def test_failed_summary_can_be_retried(monkeypatch):
         id=20,
         intake_session_id=10,
         summary="Previous generation failed",
+        structured_data={"old": "data"},
         generation_status="failed",
         review_status="reviewed",
         doctor_notes="Previous doctor notes",
@@ -308,6 +397,9 @@ def test_failed_summary_can_be_retried(monkeypatch):
     assert summary.doctor_notes is None
     assert summary.summary == ai.PENDING_SUMMARY_TEXT
 
+    # Old structured data must not survive a retry.
+    assert summary.structured_data is None
+
     assert result["generation_status"] == "pending"
     assert "generation started" in result["message"].lower()
 
@@ -317,5 +409,6 @@ def test_failed_summary_can_be_retried(monkeypatch):
     assert len(background_tasks.tasks) == 1
 
     task = background_tasks.tasks[0]
+
     assert task.func == ai.generate_summary_in_background
     assert task.args == (10, 20)

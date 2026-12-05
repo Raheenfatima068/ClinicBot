@@ -53,3 +53,12 @@ backend/patient_intake_qr.png
 # ==========================================
 backend/check_test_db.py
 backend/create_test_db.py
+
+# local backups and tool output
+backups/
+old-backups/
+*.bak*
+*.backup
+dashboard-backup.tsx
+.coverage
+.pytest_cache/

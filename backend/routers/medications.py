@@ -1,4 +1,5 @@
 
+from fastapi import Query
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
@@ -60,9 +61,9 @@ def get_patient_session(
 @router.post("/sessions/{session_id}/medications")
 def add_medication(
     session_id: int,
-    medication_name: str,
-    dosage: str | None = None,
-    frequency: str | None = None,
+    medication_name: str = Query(..., min_length=1, max_length=100),
+    dosage: str | None = Query(None, max_length=100),
+    frequency: str | None = Query(None, max_length=100),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):

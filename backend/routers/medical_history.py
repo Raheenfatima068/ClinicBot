@@ -1,4 +1,5 @@
 
+from fastapi import Query
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
@@ -110,9 +111,9 @@ def get_patient_session(
 @router.post("/sessions/{session_id}/medical-history")
 def add_medical_history(
     session_id: int,
-    condition_name: str,
-    details: str | None = None,
-    history_type: str = "condition",
+    condition_name: str = Query(..., min_length=1, max_length=100),
+    details: str | None = Query(None, max_length=1000),
+    history_type: str = Query("condition", max_length=50),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):

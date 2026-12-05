@@ -11,7 +11,7 @@ load_dotenv()
 
 SECRET_KEY = os.getenv("SECRET_KEY")
 
-if not SECRET_KEY or SECRET_KEY == "development-secret":
+if not SECRET_KEY or SECRET_KEY == "development-secret":  # nosec B105
     raise RuntimeError(
         "Set a strong SECRET_KEY in your backend .env file."
     )

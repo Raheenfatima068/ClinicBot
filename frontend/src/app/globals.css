@@ -1,4 +1,3 @@
-
 @import "tailwindcss";
 
 /* =========================================
@@ -9,22 +8,22 @@
 :root {
   color-scheme: light;
 
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #F0FDFA;
+  --foreground: #1E293B;
 
-  --card: #ffffff;
-  --card-secondary: #f8fafc;
+  --card: #FFFFFF;
+  --card-secondary: #F8FAFC;
 
   --muted: #64748b;
   --muted-light: #94a3b8;
 
   --border: #e2e8f0;
 
-  --brand: #0d9488;
-  --brand-dark: #0f766e;
-  --brand-hover: #115e59;
-  --brand-soft: #f0fdfa;
-  --brand-border: #99f6e4;
+  --brand: #0F766E;
+  --brand-dark: #115E59;
+  --brand-hover: #0D9488;
+  --brand-soft: #F0FDFA;
+  --brand-border: #99F6E4;
 
   --danger: #dc2626;
   --danger-soft: #fef2f2;
@@ -63,7 +62,23 @@
     0 8px 24px rgb(15 23 42 / 0.08);
 
   --shadow-focus:
-    0 0 0 3px rgb(13 148 136 / 0.15);
+    0 0 0 3px rgb(20 184 166 / 0.15);
+
+  /* Friendly aliases for the ClinicBot design palette */
+  --cb-primary: var(--brand);
+  --cb-primary-dark: var(--brand-dark);
+  --cb-accent: #14B8A6;
+  --cb-navy: #0F172A;
+  --cb-text: var(--foreground);
+  --cb-muted: var(--muted);
+  --cb-background: var(--background);
+  --cb-surface: var(--card);
+  --cb-border: var(--border);
+  --cb-success: #15803D;
+  --cb-warning: #D97706;
+  --cb-danger: #DC2626;
+  --cb-radius: 16px;
+  --cb-shadow: 0 8px 30px rgb(15 23 42 / 0.06);
 }
 
 /* =========================================
@@ -155,7 +170,7 @@ body.dark,
   --color-warning: var(--warning);
   --color-info: var(--info);
 
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-jakarta), var(--font-urdu), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
 }
 
@@ -183,7 +198,7 @@ body {
   background: var(--background);
   color: var(--foreground);
 
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-jakarta), var(--font-urdu), Arial, Helvetica, sans-serif;
   font-size: 14px;
   line-height: 1.6;
 
@@ -200,7 +215,7 @@ button,
 input,
 textarea,
 select {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-jakarta), var(--font-urdu), Arial, Helvetica, sans-serif;
 }
 
 button,
@@ -257,20 +272,9 @@ h4,
 h5,
 h6 {
   margin-top: 0;
-  color: var(--foreground);
   font-weight: 700;
   line-height: 1.3;
 }
-
-p {
-  margin-top: 0;
-}
-
-::placeholder {
-  color: var(--muted-light);
-  opacity: 1;
-}
-
 /* =========================================
    ACCESSIBLE FOCUS STATES
 ========================================= */
@@ -1094,4 +1098,392 @@ select:focus-visible {
 
 .clinicbot-dark ::-webkit-scrollbar-thumb {
   background: #4b5563;
+}
+
+/* =====================================================================
+   CLINICBOT ENHANCEMENT: FONT, BIGGER TEXT, RICHER COLOURS
+   Paste this at the VERY BOTTOM of globals.css
+===================================================================== */
+
+/* ---------- 1. FONT (Plus Jakarta Sans) ---------- */
+
+html,
+body,
+button,
+input,
+textarea,
+select,
+[style*="Inter"] {
+  font-family: var(--font-jakarta), var(--font-urdu), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif !important;
+}
+
+body {
+  font-size: 16px;
+  letter-spacing: -0.005em;
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.02em;
+}
+
+/* ---------- 2. BIGGER TEXT (remaps the small px sizes in the page) ---------- */
+
+.text-\[10px\] { font-size: 12px !important; }
+.text-\[11px\] { font-size: 13px !important; }
+.text-\[12px\] { font-size: 14px !important; }
+.text-\[13px\] { font-size: 15px !important; }
+.text-\[15px\] { font-size: 16px !important; }
+.text-\[16px\] { font-size: 18px !important; }
+.text-\[17px\] { font-size: 19px !important; }
+.text-\[19px\] { font-size: 22px !important; }
+.text-\[20px\] { font-size: 23px !important; }
+.text-\[21px\] { font-size: 24px !important; }
+.text-\[25px\] { font-size: 30px !important; }
+.text-\[32px\] { font-size: 42px !important; font-weight: 800 !important; }
+
+@media (min-width: 640px) {
+  .sm\:text-\[25px\] { font-size: 30px !important; }
+  .sm\:text-\[29px\] { font-size: 36px !important; }
+}
+
+/* ---------- 3. RICHER COLOURS (light mode) ---------- */
+
+/* Page background: soft teal-to-sky gradient */
+.bg-\[\#F1F8FC\] {
+  background-color: #EAF5F8 !important;
+  background-image: linear-gradient(180deg, #E3F3F7 0%, #F2F9FB 45%, #EAF5F8 100%) !important;
+}
+
+/* Headings: deeper navy */
+.text-\[\#102A43\] { color: #08203A !important; }
+
+/* Body text: darker, easier to read */
+.text-\[\#29465D\] { color: #1C3A52 !important; }
+.text-\[\#405A6D\] { color: #2D4A60 !important; }
+
+/* Muted/caption text: was too faint */
+.text-\[\#71869A\],
+.text-\[\#71899B\],
+.text-\[\#607D91\],
+.text-\[\#60798D\],
+.text-\[\#547087\] {
+  color: #46607A !important;
+}
+
+/* Accent teal: stronger */
+.text-\[\#078A98\] { color: #05707D !important; }
+.text-\[\#087E8B\] { color: #066975 !important; }
+
+/* Card borders: slightly more defined */
+.border-\[\#E1EDF3\] { border-color: #CFE2EB !important; }
+
+/* Primary buttons: richer teal gradient */
+.bg-\[\#087E8B\] {
+  background-image: linear-gradient(135deg, #087E8B 0%, #0AA3A8 100%) !important;
+}
+.hover\:bg-\[\#066B78\]:hover {
+  background-image: linear-gradient(135deg, #066B78 0%, #088C93 100%) !important;
+}
+
+/* Stat card icon tiles: stronger tints */
+.bg-cyan-50    { background-color: #CDF1F6 !important; }
+.bg-amber-50   { background-color: #FDEBC8 !important; }
+.bg-sky-50     { background-color: #D3E8FB !important; }
+.bg-emerald-50 { background-color: #CFF2E1 !important; }
+
+/* Stat card progress bars: thicker */
+.h-\[3px\] { height: 6px !important; }
+
+/* Sidebar: deeper navy */
+.bg-\[\#0B2545\] {
+  background-color: #071B33 !important;
+  background-image: linear-gradient(180deg, #0A2547 0%, #061629 100%) !important;
+}
+
+
+/* =====================================================================
+   PHONE FIXES
+===================================================================== */
+
+/* 16px inputs stop iPhones from zooming in when a field is tapped. */
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Big stat numbers must not overflow narrow screens. */
+.text-\[32px\] {
+  font-size: clamp(30px, 7vw, 42px) !important;
+}
+
+/* Long words wrap instead of pushing the page sideways. */
+p,
+li,
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: break-word;
+}
+
+
+/* =====================================================================
+   BIGGER STANDARD TEXT SIZES
+===================================================================== */
+
+.text-xs   { font-size: 14px !important; line-height: 1.5 !important; }
+.text-sm   { font-size: 16px !important; line-height: 1.55 !important; }
+.text-base { font-size: 17px !important; }
+.text-lg   { font-size: 19px !important; }
+.text-xl   { font-size: 22px !important; }
+.text-2xl  { font-size: 26px !important; }
+
+
+/* =====================================================================
+   BIGGER TEXT + HEADING FONT (final override, keep at the very bottom)
+===================================================================== */
+
+html {
+  font-size: 19px !important;
+}
+@media (min-width: 1600px) {
+  html {
+    font-size: 21px !important;
+  }
+}
+
+h1, h2, h3, h4,
+.font-bold,
+.font-extrabold {
+  font-family: var(--font-heading), var(--font-jakarta), var(--font-urdu), sans-serif !important;
+}
+
+body {
+  font-size: 1rem !important;
+  line-height: 1.7 !important;
+}
+
+/* Small fixed-pixel labels that rem scaling does not reach */
+.text-\[10px\] { font-size: 0.8rem !important; }
+.text-\[11px\] { font-size: 0.85rem !important; }
+.text-\[12px\] { font-size: 0.9rem !important; }
+.text-\[13px\] { font-size: 0.95rem !important; }
+
+
+/* =====================================================================
+   FINAL TYPE SCALE (keep at the very bottom). Edit sizes only here.
+   Small labels 15px, captions 16px, body 17px, headings moderate.
+===================================================================== */
+
+html { font-size: 17px !important; }
+@media (min-width: 1600px) { html { font-size: 18px !important; } }
+
+body { font-size: 17px !important; line-height: 1.65 !important; }
+
+/* Smallest labels (step names, captions, badges) */
+.text-\[10px\], .text-\[11px\], .text-\[12px\], .text-\[13px\], .text-xs {
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+}
+
+/* Secondary text (subtitles, helper text, buttons) */
+.text-\[15px\], .text-sm {
+  font-size: 16px !important;
+  line-height: 1.6 !important;
+}
+
+/* Normal body text */
+.text-\[16px\], .text-\[17px\], .text-base {
+  font-size: 17px !important;
+  line-height: 1.65 !important;
+}
+
+/* Section titles */
+.text-\[19px\], .text-\[20px\], .text-\[21px\], .text-lg { font-size: 20px !important; }
+.text-xl { font-size: 22px !important; }
+.text-2xl, .text-\[25px\] { font-size: 26px !important; }
+
+/* Same sizes on wider screens (sm: variants) */
+@media (min-width: 640px) {
+  .sm\:text-xs { font-size: 15px !important; }
+  .sm\:text-sm { font-size: 16px !important; }
+  .sm\:text-base { font-size: 17px !important; }
+  .sm\:text-lg { font-size: 20px !important; }
+  .sm\:text-xl { font-size: 22px !important; }
+  .sm\:text-2xl, .sm\:text-\[25px\] { font-size: 26px !important; }
+  .sm\:text-\[29px\] { font-size: 30px !important; }
+}
+
+/* Headings */
+h1 { font-size: clamp(30px, 4vw, 40px) !important; line-height: 1.2 !important; }
+h2 { font-size: clamp(22px, 2.6vw, 26px) !important; line-height: 1.3 !important; }
+h3 { font-size: 20px !important; line-height: 1.35 !important; }
+
+/* Form controls */
+textarea { font-size: 17px !important; line-height: 1.65 !important; }
+input, select { font-size: 16px !important; }
+button { font-size: 16px !important; }
+
+
+/* =====================================================================
+   DOCTOR DASHBOARD POLISH (keep at the very bottom)
+===================================================================== */
+
+/* Sidebar brand block: more room, no cramped wrapping */
+aside.bg-\[\#0B2545\] .text-\[10px\],
+aside.bg-\[\#0B2545\] .text-\[11px\] {
+  font-size: 13px !important;
+  letter-spacing: 0.04em;
+  line-height: 1.4 !important;
+}
+
+/* Sidebar menu items: slightly larger, easier to tap */
+aside.bg-\[\#0B2545\] a,
+aside.bg-\[\#0B2545\] button {
+  font-size: 16px !important;
+}
+
+/* Faint grey captions: darker so they are readable */
+.text-\[\#71869A\],
+.text-\[\#71899B\],
+.text-\[\#607D91\],
+.text-\[\#60798D\],
+.text-\[\#547087\],
+.text-slate-500,
+.text-slate-400 {
+  color: #4B6378 !important;
+}
+
+
+/* =====================================================================
+   MODERATE TEXT SCALE: FINAL OVERRIDE (keep at the very bottom)
+   Nothing smaller than 15px. Captions 16px. Body 17-18px.
+===================================================================== */
+
+html { font-size: 18px !important; }
+body { font-size: 17px !important; }
+
+/* Smallest tier: captions, helper text, badges, step names */
+.text-\[10px\], .text-\[11px\], .text-\[12px\], .text-\[13px\], .text-xs,
+.sm\:text-xs {
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+}
+
+/* Small uppercase labels (WORKSPACE, CLINICAL WORKSPACE, YOUR QUESTION) */
+.uppercase {
+  font-size: 15px !important;
+}
+
+/* Secondary text: subtitles, buttons, list rows */
+.text-\[14px\], .text-\[15px\], .text-sm, .sm\:text-sm {
+  font-size: 17px !important;
+  line-height: 1.6 !important;
+}
+
+/* Body text */
+.text-\[16px\], .text-\[17px\], .text-base, .sm\:text-base {
+  font-size: 18px !important;
+  line-height: 1.65 !important;
+}
+
+/* Sidebar: readable sizes and light text on the dark navy background */
+aside.bg-\[\#0B2545\] .text-\[10px\],
+aside.bg-\[\#0B2545\] .text-\[11px\],
+aside.bg-\[\#0B2545\] .text-\[12px\],
+aside.bg-\[\#0B2545\] .text-xs {
+  font-size: 15px !important;
+  letter-spacing: 0.05em;
+}
+aside.bg-\[\#0B2545\] a,
+aside.bg-\[\#0B2545\] button {
+  font-size: 17px !important;
+}
+aside.bg-\[\#0B2545\] .text-slate-400,
+aside.bg-\[\#0B2545\] .text-slate-500,
+aside.bg-\[\#0B2545\] [class*="text-\[\#"] {
+  color: #B6C8D8 !important;
+}
+
+
+/* =====================================================================
+   TABLE AND SIDEBAR: NO WRAPPING (keep at the very bottom)
+===================================================================== */
+
+table th,
+table td button,
+table td a {
+  white-space: nowrap !important;
+}
+
+table td button,
+table td a {
+  padding-left: 14px !important;
+  padding-right: 14px !important;
+}
+
+/* Table scrolls sideways inside its card instead of squeezing */
+table {
+  min-width: 1100px;
+}
+
+aside a,
+aside button {
+  white-space: nowrap !important;
+}
+
+
+/* =====================================================================
+   ONE STEP BIGGER (final override, keep at the very bottom)
+   Captions 17px, uppercase labels 16px, secondary 18px, body 19px.
+===================================================================== */
+
+body { font-size: 19px !important; }
+
+.text-\[10px\], .text-\[11px\], .text-\[12px\], .text-\[13px\], .text-xs,
+.sm\:text-xs {
+  font-size: 17px !important;
+}
+
+.uppercase { font-size: 16px !important; }
+
+.text-\[14px\], .text-\[15px\], .text-sm, .sm\:text-sm {
+  font-size: 18px !important;
+}
+
+.text-\[16px\], .text-\[17px\], .text-base, .sm\:text-base {
+  font-size: 19px !important;
+}
+
+h1 { font-size: clamp(32px, 4vw, 44px) !important; }
+h2 { font-size: clamp(24px, 2.8vw, 29px) !important; }
+h3 { font-size: 22px !important; }
+
+
+/* =====================================================================
+   SUBTITLES AND DESCRIPTIONS: BIGGER, HEAVIER, DARKER (keep at the bottom)
+   Main content only, so the dark sidebar is untouched.
+===================================================================== */
+
+.lg\:pl-\[300px\] p.text-sm,
+.lg\:pl-\[300px\] p.text-base,
+.lg\:pl-\[300px\] p.sm\:text-base,
+.lg\:pl-\[300px\] p.text-\[13px\],
+.lg\:pl-\[300px\] p.text-\[14px\] {
+  font-size: 20px !important;
+  line-height: 1.65 !important;
+  font-weight: 500 !important;
+  color: #3A5368 !important;
+}
+
+/* Small captions under cards and in lists */
+.lg\:pl-\[300px\] p.text-xs,
+.lg\:pl-\[300px\] p.text-\[11px\],
+.lg\:pl-\[300px\] p.text-\[12px\] {
+  font-size: 18px !important;
+  font-weight: 500 !important;
 }

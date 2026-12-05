@@ -41,12 +41,23 @@ from main import app
 
 
 # ---------------------------------------------------------
-# Create test database tables
+# Create test database tables and apply schema updates
 # ---------------------------------------------------------
 
 @pytest.fixture(scope="session", autouse=True)
 def create_test_tables():
+
+    # Create tables that do not exist.
     Base.metadata.create_all(bind=engine)
+
+    # Add structured_data to an existing clinical_summaries table.
+    with engine.begin() as connection:
+        connection.execute(
+            text("""
+                ALTER TABLE clinical_summaries
+                ADD COLUMN IF NOT EXISTS structured_data JSONB
+            """)
+        )
 
     yield
 
@@ -148,3 +159,11 @@ def test_doctor(api_client, test_clinic):
 
     finally:
         db.close()
+
+
+@pytest.fixture(autouse=True)
+def reset_login_limiter():
+    from services import login_limiter
+    login_limiter.clear_all()
+    yield
+    login_limiter.clear_all()
