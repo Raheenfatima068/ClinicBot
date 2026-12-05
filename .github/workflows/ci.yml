@@ -73,9 +73,8 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
-      - name: Lint (informational for now)
+      - name: Lint
         run: npm run lint
-        continue-on-error: true
       - name: Dependency audit
         run: npm audit --audit-level=high
       - name: Build (includes the TypeScript check)
