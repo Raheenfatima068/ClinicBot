@@ -159,3 +159,11 @@ def test_doctor(api_client, test_clinic):
 
     finally:
         db.close()
+
+
+@pytest.fixture(autouse=True)
+def reset_login_limiter():
+    from services import login_limiter
+    login_limiter.clear_all()
+    yield
+    login_limiter.clear_all()
