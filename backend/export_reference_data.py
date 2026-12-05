@@ -1,4 +1,4 @@
-﻿import json
+import json
 from database import SessionLocal
 from models import MedicineBrand, ConditionSuggestion
 
