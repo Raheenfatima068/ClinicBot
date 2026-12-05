@@ -20,9 +20,22 @@ if not DATABASE_URL:
         f"DATABASE_URL is missing. Check your environment file: {ENV_FILE}"
     )
 
+def normalize_database_url(url: str) -> str:
+    """Cloud hosts give postgres:// or postgresql:// URLs. This app uses
+    the psycopg 3 driver, so name it explicitly."""
+    if url.startswith("postgres://"):
+        url = "postgresql://" + url[len("postgres://"):]
+    if url.startswith("postgresql://"):
+        url = "postgresql+psycopg://" + url[len("postgresql://"):]
+    return url
+
+
+DATABASE_URL = normalize_database_url(DATABASE_URL)
+
 engine = create_engine(
     DATABASE_URL,
-    echo=True,
+    echo=os.getenv("SQL_ECHO", "").strip().lower() == "true",
+    pool_pre_ping=True,
 )
 
 SessionLocal = sessionmaker(
