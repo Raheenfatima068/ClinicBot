@@ -106,6 +106,7 @@ type Session = {
   medications: Medication[];
   allergies: Allergy[];
   clinical_summary: ClinicalSummary | null;
+  red_flag_info?: { has_red_flag: boolean; flags: string[] };
 };
 
 type DashboardResponse = {
@@ -1537,7 +1538,7 @@ export default function DoctorDashboard() {
                     {sessions.map((session) => (
                       <tr
                         key={session.intake_session.session_id}
-                        className={`transition-colors ${
+                        className={`transition-colors ${session.red_flag_info?.has_red_flag ? (darkMode ? "bg-red-950/30" : "bg-red-50") : ""} ${
                           darkMode
                             ? "hover:bg-[#1A3048]"
                             : "hover:bg-[#F4FAFC]"
@@ -1563,6 +1564,17 @@ export default function DoctorDashboard() {
                           <p className={`truncate text-[12px] font-medium ${bodyText}`}>
                             {session.intake_session.chief_complaint || "Not provided"}
                           </p>
+                          {session.red_flag_info?.has_red_flag && (
+                            <span
+                              title={session.red_flag_info.flags.join(", ")}
+                              className="mt-1.5 inline-block max-w-full truncate rounded-full border border-red-300 bg-red-100 px-2.5 py-1 text-[10px] font-bold text-red-700"
+                            >
+                              Red flag: {session.red_flag_info.flags[0]}
+                              {session.red_flag_info.flags.length > 1
+                                ? ` +${session.red_flag_info.flags.length - 1}`
+                                : ""}
+                            </span>
+                          )}
                         </td>
 
                         <td className={`px-6 py-5 text-[11px] ${mutedText}`}>
