@@ -1,19 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Familjen_Grotesk, Figtree } from "next/font/google";
 import "./homepage.css";
 
-
-const head = Familjen_Grotesk({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-head",
-});
-const body = Figtree({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-body",
-});
 
 function LogoMark({
   bubble = "#0E9F6E",
@@ -51,7 +39,7 @@ export const metadata = {
 
 export default function HomePage() {
   return (
-    <div className={`home ${head.variable} ${body.variable}`}>
+    <div className="home">
       <header>
         <div className="wrap">
           <nav aria-label="Main">
