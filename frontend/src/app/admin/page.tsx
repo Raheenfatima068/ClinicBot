@@ -513,7 +513,7 @@ export default function AdminDashboard() {
         </Link>
 
         <nav className="flex-1 px-4 py-8">
-          <p className="mb-4 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">
+          <p className="mb-4 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-300">
             Workspace
           </p>
 
@@ -544,7 +544,7 @@ export default function AdminDashboard() {
             <p className="mt-3 text-sm font-semibold text-white">
               Administrator
             </p>
-            <p className="mt-2 text-xs leading-5 text-slate-400">
+            <p className="mt-2 text-xs leading-5 text-slate-300">
               Manage doctor accounts and monitor system statistics.
             </p>
           </div>
@@ -559,7 +559,7 @@ export default function AdminDashboard() {
               <p className="truncate text-sm font-semibold text-white">
                 {adminName}
               </p>
-              <p className="mt-0.5 text-[11px] text-slate-400">
+              <p className="mt-0.5 text-[11px] text-slate-300">
                 System Administrator
               </p>
             </div>
@@ -598,7 +598,7 @@ export default function AdminDashboard() {
                 type="button"
                 onClick={handleRefresh}
                 disabled={loading || doctorsLoading || analyticsLoading}
-                className="flex items-center gap-2 rounded-xl border border-[#DCE8EE] bg-white px-3 py-2.5 text-xs font-semibold text-[#486581] shadow-sm transition hover:border-[#0F766E] hover:bg-[#F0FAF8] hover:text-[#0F766E] disabled:cursor-not-allowed disabled:opacity-50 sm:px-4 sm:text-sm"
+                className="flex items-center gap-2 rounded-xl border border-[#DCE8EE] bg-white px-3 py-2.5 text-xs font-semibold text-[#334E68] shadow-sm transition hover:border-[#0F766E] hover:bg-[#F0FAF8] hover:text-[#0F766E] disabled:cursor-not-allowed disabled:opacity-50 sm:px-4 sm:text-sm"
               >
                 <span className="text-base">↻</span>
                 <span className="hidden sm:inline">
@@ -627,7 +627,7 @@ export default function AdminDashboard() {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="rounded-xl border border-[#DCE8EE] bg-white px-3 py-2.5 text-sm font-semibold text-[#486581] lg:hidden"
+                className="rounded-xl border border-[#DCE8EE] bg-white px-3 py-2.5 text-sm font-semibold text-[#334E68] lg:hidden"
                 aria-expanded={mobileMenuOpen}
                 aria-label="Toggle navigation"
               >
@@ -644,7 +644,7 @@ export default function AdminDashboard() {
                 </div>
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold">{adminName}</p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-600">
                     System Administrator
                   </p>
                 </div>
@@ -859,7 +859,7 @@ export default function AdminDashboard() {
                     return (
                       <div key={item.label} className="mt-5">
                         <div className="mb-2 flex items-center justify-between gap-3 text-xs">
-                          <span className="font-semibold text-[#486581]">
+                          <span className="font-semibold text-[#334E68]">
                             {item.label}
                           </span>
                           <span className="font-bold tabular-nums text-[#102A43]">
@@ -915,7 +915,7 @@ export default function AdminDashboard() {
                           key={day.date}
                           className="flex min-w-0 flex-col items-center"
                         >
-                          <span className="mb-2 text-[10px] font-bold tabular-nums text-[#486581] sm:text-xs">
+                          <span className="mb-2 text-[10px] font-bold tabular-nums text-[#334E68] sm:text-xs">
                             {day.sessions}
                           </span>
                           <div className="flex h-[150px] w-full items-end justify-center">
@@ -1146,7 +1146,7 @@ export default function AdminDashboard() {
                 type="button"
                 onClick={() => void fetchDoctors()}
                 disabled={doctorsLoading}
-                className="inline-flex items-center gap-2 rounded-xl border border-[#DCE8EE] bg-white px-4 py-2.5 text-sm font-semibold text-[#486581] transition hover:border-[#0F766E] hover:bg-[#F0FAF8] hover:text-[#0F766E] disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#DCE8EE] bg-white px-4 py-2.5 text-sm font-semibold text-[#334E68] transition hover:border-[#0F766E] hover:bg-[#F0FAF8] hover:text-[#0F766E] disabled:opacity-50"
               >
                 <span className="text-base">↻</span>
                 {doctorsLoading ? "Loading..." : "Refresh List"}
@@ -1193,7 +1193,7 @@ export default function AdminDashboard() {
                           </div>
                         </div>
                       </td>
-                      <td className="px-5 py-4 text-[#486581]">
+                      <td className="px-5 py-4 text-[#334E68]">
                         {doctor.email}
                       </td>
                       <td className="px-5 py-4">
