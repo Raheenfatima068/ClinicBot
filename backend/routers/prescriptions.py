@@ -1,7 +1,7 @@
 import logging
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
@@ -17,6 +17,7 @@ from models import (
 from schemas import PrescriptionCheckRequest, PrescriptionCreate
 from services.prescription_security import compute_verification_code
 from services.safety_check import check_prescription
+from services.audit_log import log_event
 
 logger = logging.getLogger(__name__)
 
@@ -133,6 +134,7 @@ def issue_prescription(
     data: PrescriptionCreate,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
+    request: Request = None,
 ):
     _require_doctor(current_user)
 
@@ -216,6 +218,7 @@ def issue_prescription(
 
         result = _serialize(prescription)
         result["warnings_overridden"] = warnings
+        log_event("prescription.issue", user=current_user, request=request, target_type="session", target_id=session_id)
         return result
 
     except HTTPException:
