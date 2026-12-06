@@ -3,7 +3,7 @@ from datetime import datetime
 from io import BytesIO
 from xml.sax.saxutils import escape  # nosec B406
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import Response
 
 from sqlalchemy.orm import Session
@@ -11,6 +11,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from database import get_db
 from services.red_flag_summary import summarise_red_flags
+from services.audit_log import log_event
 from models import (
     User,
     PatientProfile,
@@ -429,6 +430,7 @@ def get_doctor_session(
     session_id: int,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
+    request: Request = None,
 ):
     require_doctor(current_user)
 
@@ -520,6 +522,7 @@ def get_doctor_session(
             else None
         )
 
+        log_event("session.view", user=current_user, request=request, target_type="session", target_id=session_id)
         return {
             "message": (
                 "Doctor session details retrieved successfully"
@@ -612,6 +615,7 @@ def review_doctor_session(
     review_data: ClinicalSummaryReview,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
+    request: Request = None,
 ):
     require_doctor(current_user)
 
@@ -698,6 +702,7 @@ def review_doctor_session(
         db.commit()
         db.refresh(clinical_summary)
 
+        log_event("summary.review", user=current_user, request=request, target_type="session", target_id=session_id)
         return {
             "message": (
                 "Clinical summary reviewed successfully"

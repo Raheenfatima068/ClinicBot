@@ -14,6 +14,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
 
 from database import get_db
+from services.audit_log import log_event
 from models import User, PatientProfile, Clinic, PasswordResetToken
 from schemas import (
     UserRegister,
@@ -208,6 +209,7 @@ def login_user(
         user.password_hash,
     ):
         login_limiter.record_failure(limiter_key)
+        log_event("auth.login", user=user, request=request, outcome="failure")
         raise HTTPException(
             status_code=401,
             detail="Invalid email or password",
@@ -230,6 +232,7 @@ def login_user(
         "tenant_id": user.tenant_id,
     })
 
+    log_event("auth.login", user=user, request=request)
     return {
         "access_token": access_token,
         "token_type": "bearer",  # nosec B105

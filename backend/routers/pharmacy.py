@@ -2,13 +2,14 @@ import hmac
 import logging
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.orm import Session
 
 from database import get_db
 from dependencies import get_current_user
 from models import Prescription, PrescriptionItem, User
 from services.prescription_security import compute_verification_code
+from services.audit_log import log_event
 
 logger = logging.getLogger(__name__)
 
@@ -24,6 +25,7 @@ def dispense_prescription(
     code: str,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
+    request: Request = None,
 ):
     if current_user.role != "pharmacist":
         raise HTTPException(status_code=403, detail="Only pharmacists can dispense.")
@@ -82,6 +84,7 @@ def dispense_prescription(
     prescription.dispensed_at = datetime.now(timezone.utc)
     db.commit()
 
+    log_event("prescription.dispense", user=current_user, request=request, target_type="prescription", target_id=prescription.id)
     logger.info(
         "Prescription %s dispensed by user %s.", prescription.id, current_user.id
     )

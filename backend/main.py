@@ -107,7 +107,9 @@ app.include_router(prescriptions.router)
 app.include_router(verify.router)
 app.include_router(patient_history.router)
 app.include_router(pharmacy.router)
+from routers.audit_log import router as audit_log_router
 app.include_router(medicine_suggestions.router)
+app.include_router(audit_log_router)
 
 @app.get("/")
 def root():

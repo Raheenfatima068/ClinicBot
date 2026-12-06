@@ -726,3 +726,22 @@ class ConditionSuggestion(Base):
     note = Column(String(255), nullable=True)
     reviewed_by = Column(String(100), nullable=True)
     reviewed_at = Column(DateTime(timezone=True), nullable=True)
+
+
+# =========================================================
+# AUDIT LOG (who did what and when; ids and action names only)
+# =========================================================
+
+class AuditLog(Base):
+    __tablename__ = "audit_logs"
+
+    id = Column(Integer, primary_key=True, index=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False, index=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True)
+    role = Column(String(20), nullable=True)
+    tenant_id = Column(Integer, nullable=True, index=True)
+    action = Column(String(50), nullable=False, index=True)
+    target_type = Column(String(30), nullable=True)
+    target_id = Column(Integer, nullable=True)
+    outcome = Column(String(10), nullable=False, default="success")
+    ip_address = Column(String(45), nullable=True)
