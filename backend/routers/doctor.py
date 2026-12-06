@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
 
 from database import get_db
+from services.red_flag_summary import summarise_red_flags
 from models import (
     User,
     PatientProfile,
@@ -307,8 +308,15 @@ def doctor_dashboard(
                 else None
             )
 
+            red_flag_info = summarise_red_flags(
+                session.chief_complaint,
+                [item.symptom_name for item in symptoms],
+                clinical_summary.structured_data if clinical_summary else None,
+            )
+
             dashboard_data.append(
                 {
+                    "red_flag_info": red_flag_info,
                     "patient": {
                         "patient_id": patient.id,
                         "user_id": user.id,
