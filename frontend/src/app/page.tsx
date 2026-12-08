@@ -4,7 +4,7 @@ import "./homepage.css";
 
 
 function LogoMark({
-  bubble = "#0E9F6E",
+  bubble = "#0369A1",
   line = "#FFFFFF",
 }: {
   bubble?: string;
@@ -188,9 +188,9 @@ export default function HomePage() {
               <div className="qrbox" aria-hidden="true">
                 <svg viewBox="0 0 21 21" shapeRendering="crispEdges">
                   <rect width="21" height="21" fill="#fff" />
-                  <g fill="#0B1626"><path d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z" /></g>
+                  <g fill="#0C3B5A"><path d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z" /></g>
                   <g fill="#fff"><path d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z" /></g>
-                  <g fill="#0B1626">
+                  <g fill="#0C3B5A">
                     <path d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2z" />
                     <path d="M8 0h2v2H8zM11 1h2v2h-2zM8 4h1v3H8zM10 5h2v2h-2zM9 8h3v1H9zM0 8h2v2H0zM3 9h3v2H3zM7 10h2v2H7zM11 9h2v3h-2zM14 8h2v2h-2zM18 8h3v2h-3zM15 11h3v2h-3zM19 12h2v2h-2zM8 13h3v2H8zM12 14h2v3h-2zM9 16h2v3H9zM15 15h2v2h-2zM18 16h3v2h-3zM13 18h3v3h-3zM18 19h2v2h-2zM8 19h1v2H8zM11 12h1v1h-1z" />
                   </g>
@@ -216,7 +216,7 @@ export default function HomePage() {
                 A pharmacy scans the prescription QR code and sees the result at once.
               </p>
               <p style={{ marginTop: 18 }}>
-                <span className="badge" style={{ background: "#D8F3E4", color: "#0B6B3A" }}>Valid</span>&nbsp;&nbsp;
+                <span className="badge" style={{ background: "#D6ECFA", color: "#075985" }}>Valid</span>&nbsp;&nbsp;
                 <span className="badge" style={{ background: "#FDE2E2", color: "#A61B1B" }}>Tampered</span>&nbsp;&nbsp;
                 <span className="badge">Not found</span>
               </p>
@@ -250,7 +250,7 @@ export default function HomePage() {
               <p style={{ marginTop: 18 }}>
                 <span className="badge">Pending</span>&nbsp;→&nbsp;
                 <span className="badge" style={{ background: "#DCE8FF", color: "#1D3FA8" }}>Reviewed</span>&nbsp;→&nbsp;
-                <span className="badge" style={{ background: "#D8F3E4", color: "#0B6B3A" }}>Approved</span>
+                <span className="badge" style={{ background: "#D6ECFA", color: "#075985" }}>Approved</span>
               </p>
             </div>
             <div>
@@ -299,7 +299,7 @@ export default function HomePage() {
         <div className="wrap">
           <div className="fg">
             <div>
-              <Link className="logo" href="/"><LogoMark bubble="#34D399" line="#0B1626" /><span>Clinic<b>Bot</b></span></Link>
+              <Link className="logo" href="/"><LogoMark bubble="#7DD3FC" line="#0C3B5A" /><span>Clinic<b>Bot</b></span></Link>
               <p style={{ marginTop: 14, maxWidth: "34ch", fontSize: 15 }}>
                 Pre-consultation patient intake and symptom summary portal.
               </p>
