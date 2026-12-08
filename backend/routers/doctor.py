@@ -163,6 +163,7 @@ def doctor_dashboard(
     search: str | None = None,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
+    request: Request = None,
 ):
     require_doctor(current_user)
 
@@ -381,6 +382,7 @@ def doctor_dashboard(
                 }
             )
 
+        log_event("dashboard.view", user=current_user, request=request)
         return {
             "message": (
                 "Doctor dashboard data retrieved successfully"
@@ -752,6 +754,7 @@ def bulk_review_summaries(
     review_data: BulkClinicalSummaryReview,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
+    request: Request = None,
 ):
     require_doctor(current_user)
 
@@ -879,6 +882,7 @@ def bulk_review_summaries(
 
         db.commit()
 
+        log_event("summary.bulk_review", user=current_user, request=request)
         return {
             "message": (
                 "Clinical summaries updated successfully."
@@ -917,6 +921,7 @@ def export_clinical_summary_pdf(
     session_id: int,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
+    request: Request = None,
 ):
     require_doctor(current_user)
 
@@ -1402,6 +1407,7 @@ def export_clinical_summary_pdf(
             f"ClinicBot_Session_{session_id}.pdf"
         )
 
+        log_event("summary.export_pdf", user=current_user, request=request, target_type="session", target_id=session_id)
         return Response(
             content=pdf_buffer.getvalue(),
             media_type="application/pdf",

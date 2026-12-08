@@ -1,10 +1,11 @@
 import logging
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Request
 from sqlalchemy.orm import Session
 
 from database import get_db
 from dependencies import get_current_user
+from services.audit_log import log_event
 from models import (
     ClinicalSummary,
     IntakeSession,
@@ -35,6 +36,7 @@ def get_patient_history(
     session_id: int,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
+    request: Request = None,
 ):
     _require_doctor(current_user)
     session = _get_doctor_session(db, session_id, current_user)
@@ -139,6 +141,7 @@ def get_patient_history(
             }
         )
 
+    log_event("patient_history.view", user=current_user, request=request, target_type="session", target_id=session_id)
     return {
         "baseline": {
             "allergies": [
