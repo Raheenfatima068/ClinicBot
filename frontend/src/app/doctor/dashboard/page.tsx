@@ -1107,7 +1107,7 @@ export default function DoctorDashboard() {
 
         {/* DASHBOARD BODY */}
 
-        <main className="mx-auto max-w-[1600px] px-5 py-7 sm:px-8 sm:py-9 xl:px-10">
+        <main className="w-full max-w-none px-5 py-7 sm:px-8 sm:py-9 xl:px-12">
           {/* ERROR */}
 
           {error && (
@@ -1170,7 +1170,7 @@ export default function DoctorDashboard() {
               </span>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="stat-grid grid gap-6 sm:grid-cols-2">
               {statCards.map((stat, index) => (
                 <div
                   key={stat.label}
@@ -1206,7 +1206,7 @@ export default function DoctorDashboard() {
 
           {/* ANALYTICS PANELS */}
 
-          <div className="mb-8 grid gap-5 xl:grid-cols-2">
+          <div className="lists-wide mb-8 grid grid-cols-1 gap-6">
             {/* COMMON COMPLAINTS */}
 
             <section className={`rounded-2xl border p-5 sm:p-6 ${surface} ${cardShadow}`}>

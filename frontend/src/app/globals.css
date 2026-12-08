@@ -1485,3 +1485,110 @@ h3 { font-size: 22px !important; }
   font-size: 18px !important;
   font-weight: 500 !important;
 }
+
+
+/* =====================================================================
+   BIGGER TEXT v2 (keep at the very bottom)
+===================================================================== */
+
+html { font-size: 19px !important; }
+@media (min-width: 1024px) { html { font-size: 20px !important; } }
+@media (min-width: 1600px) { html { font-size: 21px !important; } }
+
+body { font-size: 20px !important; }
+
+.text-\[10px\], .text-\[11px\], .text-\[12px\], .text-\[13px\], .text-xs, .sm\:text-xs { font-size: 19px !important; }
+.uppercase { font-size: 17px !important; }
+.text-\[14px\], .text-\[15px\], .text-sm, .sm\:text-sm { font-size: 20px !important; }
+.text-\[16px\], .text-\[17px\], .text-base, .sm\:text-base { font-size: 21px !important; }
+.text-\[19px\], .text-\[20px\], .text-\[21px\], .text-lg, .sm\:text-lg { font-size: 24px !important; }
+.text-xl, .sm\:text-xl { font-size: 26px !important; }
+.text-2xl, .text-\[25px\], .sm\:text-2xl, .sm\:text-\[25px\] { font-size: 30px !important; }
+.sm\:text-\[29px\] { font-size: 34px !important; }
+.text-\[32px\] { font-size: clamp(36px, 5vw, 52px) !important; }
+
+h1 { font-size: clamp(34px, 4.4vw, 50px) !important; }
+h2 { font-size: clamp(27px, 3vw, 34px) !important; }
+h3 { font-size: 25px !important; }
+
+button { font-size: 18px !important; }
+input, select { font-size: 18px !important; }
+textarea { font-size: 20px !important; }
+
+/* Descriptions under headings in the main area */
+.lg\:pl-\[300px\] p.text-sm,
+.lg\:pl-\[300px\] p.text-base,
+.lg\:pl-\[300px\] p.sm\:text-base,
+.lg\:pl-\[300px\] p.text-\[13px\],
+.lg\:pl-\[300px\] p.text-\[14px\] { font-size: 22px !important; }
+
+.lg\:pl-\[300px\] p.text-xs,
+.lg\:pl-\[300px\] p.text-\[11px\],
+.lg\:pl-\[300px\] p.text-\[12px\] { font-size: 20px !important; }
+
+/* Sidebar stays compact so the labels do not overflow */
+aside .uppercase { font-size: 15px !important; }
+aside.bg-\[\#0C3B5A\] a,
+aside.bg-\[\#0C3B5A\] button { font-size: 19px !important; }
+
+/* =====================================================================
+   WIDE LAYOUT (doctor dashboard) - keep at the very bottom
+===================================================================== */
+
+.stat-grid > * {
+  min-height: 230px;
+  padding: 2rem !important;
+  border-radius: 28px !important;
+}
+
+.stat-grid .text-\[32px\] {
+  font-size: clamp(48px, 5vw, 64px) !important;
+}
+
+.lists-wide section {
+  padding: 2rem !important;
+  border-radius: 28px !important;
+}
+
+/* =====================================================================
+   TEXT SIZE TWEAK v2 (slightly smaller than before) - keep at the very bottom
+===================================================================== */
+
+html { font-size: 18px !important; }
+@media (min-width: 1024px) { html { font-size: 19px !important; } }
+@media (min-width: 1600px) { html { font-size: 20px !important; } }
+
+body { font-size: 19px !important; }
+
+.text-\[10px\], .text-\[11px\], .text-\[12px\], .text-\[13px\], .text-xs, .sm\:text-xs { font-size: 18px !important; }
+.uppercase { font-size: 16px !important; }
+.text-\[14px\], .text-\[15px\], .text-sm, .sm\:text-sm { font-size: 19px !important; }
+.text-\[16px\], .text-\[17px\], .text-base, .sm\:text-base { font-size: 20px !important; }
+.text-\[19px\], .text-\[20px\], .text-\[21px\], .text-lg, .sm\:text-lg { font-size: 23px !important; }
+.text-xl, .sm\:text-xl { font-size: 25px !important; }
+.text-2xl, .text-\[25px\], .sm\:text-2xl, .sm\:text-\[25px\] { font-size: 28px !important; }
+.sm\:text-\[29px\] { font-size: 32px !important; }
+.text-\[32px\] { font-size: clamp(34px, 4.8vw, 50px) !important; }
+
+h1 { font-size: clamp(32px, 4.2vw, 47px) !important; }
+h2 { font-size: clamp(26px, 2.9vw, 32px) !important; }
+h3 { font-size: 24px !important; }
+
+button { font-size: 17px !important; }
+input, select { font-size: 17px !important; }
+textarea { font-size: 19px !important; }
+
+.lg\:pl-\[300px\] p.text-sm,
+.lg\:pl-\[300px\] p.text-base,
+.lg\:pl-\[300px\] p.sm\:text-base,
+.lg\:pl-\[300px\] p.text-\[13px\],
+.lg\:pl-\[300px\] p.text-\[14px\] { font-size: 21px !important; }
+
+.lg\:pl-\[300px\] p.text-xs,
+.lg\:pl-\[300px\] p.text-\[11px\],
+.lg\:pl-\[300px\] p.text-\[12px\] { font-size: 19px !important; }
+
+aside .uppercase { font-size: 14px !important; }
+aside a, aside button { font-size: 18px !important; }
+
+.stat-grid .text-\[32px\] { font-size: clamp(44px, 4.8vw, 60px) !important; }
