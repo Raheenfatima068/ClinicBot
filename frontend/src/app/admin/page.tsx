@@ -61,6 +61,275 @@ const inputClass =
 const cardClass =
   "rounded-2xl border border-[#DCE8EE] bg-white shadow-[0_3px_14px_rgba(8,47,73,0.035)]";
 
+type AuditLogItem = {
+  id: number;
+  created_at: string | null;
+  user_id: number | null;
+  role: string | null;
+  action: string;
+  target_type: string | null;
+  target_id: number | null;
+  outcome: string;
+  ip_address: string | null;
+};
+
+type AuditLogResponse = {
+  total: number;
+  limit: number;
+  offset: number;
+  items: AuditLogItem[];
+};
+
+const AUDIT_PAGE_SIZE = 10;
+
+const AUDIT_ACTIONS = [
+  "auth.login",
+  "dashboard.view",
+  "patient_history.view",
+  "session.view",
+  "summary.review",
+  "summary.bulk_review",
+  "summary.export_pdf",
+  "prescription.issue",
+  "prescription.dispense",
+];
+
+function formatAuditTime(value: string | null) {
+  if (!value) return "-";
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? value : date.toLocaleString();
+}
+
+function AuditLogCard() {
+  const [items, setItems] = useState<AuditLogItem[]>([]);
+  const [total, setTotal] = useState(0);
+  const [offset, setOffset] = useState(0);
+  const [action, setAction] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function load() {
+      setLoading(true);
+      setError("");
+
+      try {
+        const token = localStorage.getItem("access_token");
+
+        if (!token) {
+          throw new Error("Please log in again to view the audit log.");
+        }
+
+        const params = new URLSearchParams({
+          limit: String(AUDIT_PAGE_SIZE),
+          offset: String(offset),
+        });
+
+        if (action) params.set("action", action);
+
+        const response = await fetch(
+          `${API_URL}/admin/audit-logs?${params.toString()}`,
+          {
+            method: "GET",
+            headers: { Authorization: `Bearer ${token}` },
+            cache: "no-store",
+          }
+        );
+
+        if (response.status === 401 || response.status === 403) {
+          throw new Error("Session expired. Please log in again.");
+        }
+
+        if (!response.ok) {
+          throw new Error("Unable to load the audit log.");
+        }
+
+        const data = (await response.json()) as AuditLogResponse;
+
+        if (!cancelled) {
+          setItems(data.items ?? []);
+          setTotal(data.total ?? 0);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setError(
+            err instanceof Error
+              ? err.message
+              : "Unable to connect to ClinicBot."
+          );
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+
+    load();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [action, offset, reloadKey]);
+
+  const from = total === 0 ? 0 : offset + 1;
+  const to = Math.min(offset + AUDIT_PAGE_SIZE, total);
+  const buttonClass =
+    "rounded-xl border border-[#DCE8EE] bg-white px-3 py-2 text-sm font-semibold text-[#102A43] transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50";
+
+  return (
+    <section
+      id="audit-log"
+      className={`${cardClass} mb-8 scroll-mt-28 overflow-hidden`}
+    >
+      <div className="border-b border-[#DCE8EE] p-5 sm:p-7">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-[#3563A8]" />
+              <p className="text-[10px] font-bold uppercase tracking-[0.17em] text-[#3563A8]">
+                Security
+              </p>
+            </div>
+            <h2 className="mt-2 text-lg font-bold text-[#102A43]">
+              Audit log
+            </h2>
+            <p className="mt-1 text-sm text-[#52667A]">
+              Who did what and when. Only IDs, action names, outcome and IP
+              address are stored. No medical content.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <select
+              value={action}
+              onChange={(e) => {
+                setOffset(0);
+                setAction(e.target.value);
+              }}
+              aria-label="Filter by action"
+              className="rounded-xl border border-[#DCE8EE] bg-white px-3 py-2 text-sm text-[#102A43] outline-none focus:border-[#0F766E]"
+            >
+              <option value="">All actions</option>
+              {AUDIT_ACTIONS.map((name) => (
+                <option key={name} value={name}>
+                  {name}
+                </option>
+              ))}
+            </select>
+            <button
+              type="button"
+              onClick={() => setReloadKey((k) => k + 1)}
+              className={buttonClass}
+            >
+              Refresh
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[700px] text-left text-sm">
+          <thead>
+            <tr className="border-b border-[#DCE8EE] bg-[#F4F8FA] text-[11px] font-bold uppercase tracking-[0.12em] text-[#52667A]">
+              <th className="px-5 py-3 sm:px-7">Time</th>
+              <th className="px-3 py-3">User</th>
+              <th className="px-3 py-3">Action</th>
+              <th className="px-3 py-3">Target</th>
+              <th className="px-3 py-3">Outcome</th>
+              <th className="px-3 py-3 sm:pr-7">IP address</th>
+            </tr>
+          </thead>
+          <tbody>
+            {loading && (
+              <tr>
+                <td colSpan={6} className="px-5 py-6 text-sm text-[#52667A] sm:px-7">
+                  Loading audit log...
+                </td>
+              </tr>
+            )}
+
+            {!loading && error && (
+              <tr>
+                <td colSpan={6} className="px-5 py-6 text-sm font-semibold text-red-700 sm:px-7">
+                  {error}
+                </td>
+              </tr>
+            )}
+
+            {!loading && !error && items.length === 0 && (
+              <tr>
+                <td colSpan={6} className="px-5 py-6 text-sm text-[#52667A] sm:px-7">
+                  No audit entries found.
+                </td>
+              </tr>
+            )}
+
+            {!loading &&
+              !error &&
+              items.map((item) => (
+                <tr key={item.id} className="border-b border-[#EEF3F6] last:border-0">
+                  <td className="whitespace-nowrap px-5 py-3 text-[#334155] sm:px-7">
+                    {formatAuditTime(item.created_at)}
+                  </td>
+                  <td className="whitespace-nowrap px-3 py-3 text-[#334155]">
+                    {item.role ?? "unknown"} #{item.user_id ?? "-"}
+                  </td>
+                  <td className="whitespace-nowrap px-3 py-3 font-semibold text-[#102A43]">
+                    {item.action}
+                  </td>
+                  <td className="whitespace-nowrap px-3 py-3 text-[#334155]">
+                    {item.target_type
+                      ? `${item.target_type} #${item.target_id ?? "-"}`
+                      : "-"}
+                  </td>
+                  <td className="whitespace-nowrap px-3 py-3">
+                    <span
+                      className={
+                        item.outcome === "success"
+                          ? "rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700"
+                          : "rounded-full bg-red-50 px-2.5 py-1 text-xs font-bold text-red-700"
+                      }
+                    >
+                      {item.outcome}
+                    </span>
+                  </td>
+                  <td className="whitespace-nowrap px-3 py-3 text-[#334155] sm:pr-7">
+                    {item.ip_address ?? "-"}
+                  </td>
+                </tr>
+              ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DCE8EE] px-5 py-4 sm:px-7">
+        <p className="text-sm text-[#52667A]">
+          Showing {from} to {to} of {total}
+        </p>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            disabled={loading || offset === 0}
+            onClick={() => setOffset(Math.max(0, offset - AUDIT_PAGE_SIZE))}
+            className={buttonClass}
+          >
+            Previous
+          </button>
+          <button
+            type="button"
+            disabled={loading || offset + AUDIT_PAGE_SIZE >= total}
+            onClick={() => setOffset(offset + AUDIT_PAGE_SIZE)}
+            className={buttonClass}
+          >
+            Next
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
 export default function AdminDashboard() {
   const router = useRouter();
 
@@ -1364,6 +1633,8 @@ export default function AdminDashboard() {
               </div>
             </div>
           </section>
+
+          <AuditLogCard />
 
           <footer className="border-t border-[#DCE8EE] py-6 text-center">
             <p className="text-xs font-semibold text-[#64748B]">
