@@ -83,7 +83,7 @@ function ResetPasswordForm() {
     <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-10">
       <section className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-lg sm:p-8">
         <div className="mb-7 text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-100 text-2xl font-bold text-teal-700">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-100 text-2xl font-bold text-sky-700">
             C
           </div>
 
@@ -109,7 +109,7 @@ function ResetPasswordForm() {
         {message && (
           <div
             role="status"
-            className="mb-5 rounded-lg border border-teal-200 bg-teal-50 p-4 text-sm text-teal-800"
+            className="mb-5 rounded-lg border border-sky-200 bg-sky-50 p-4 text-sm text-sky-800"
           >
             {message}
           </div>
@@ -141,7 +141,7 @@ function ResetPasswordForm() {
                 value={newPassword}
                 onChange={(event) => setNewPassword(event.target.value)}
                 placeholder="Enter your new password"
-                className="w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900 outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+                className="w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900 outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-100"
               />
             </div>
 
@@ -160,14 +160,14 @@ function ResetPasswordForm() {
                 value={confirmPassword}
                 onChange={(event) => setConfirmPassword(event.target.value)}
                 placeholder="Enter the password again"
-                className="w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900 outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+                className="w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900 outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-100"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading || !token}
-              className="w-full rounded-lg bg-teal-700 px-4 py-3 font-semibold text-white transition hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-60"
+              className="w-full rounded-lg bg-sky-700 px-4 py-3 font-semibold text-white transition hover:bg-sky-800 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? "Updating password..." : "Reset Password"}
             </button>
@@ -177,14 +177,14 @@ function ResetPasswordForm() {
         <div className="mt-6 text-center">
           <Link
             href="/patient/forgot-password"
-            className="text-sm font-medium text-teal-700 hover:underline"
+            className="text-sm font-medium text-sky-700 hover:underline"
           >
             Request a new reset link
           </Link>
           <br />
           <Link
             href="/patient/login"
-            className="mt-3 inline-block text-sm font-medium text-teal-700 hover:underline"
+            className="mt-3 inline-block text-sm font-medium text-sky-700 hover:underline"
           >
             Back to Patient Login
           </Link>

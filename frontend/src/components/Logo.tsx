@@ -47,7 +47,7 @@ export default function Logo({
         <span className="flex flex-col leading-tight">
           <span
             className={`text-xl font-extrabold tracking-tight ${
-              light ? "text-white" : "text-[#0F172A]"
+              light ? "text-white" : "text-[#0C3B5A]"
             }`}
           >
             ClinicBot

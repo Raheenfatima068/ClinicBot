@@ -130,10 +130,10 @@ export default function VerifyPrescriptionPage() {
 
   const page: React.CSSProperties = {
     minHeight: "100vh",
-    background: "#f1f8fc",
+    background: "#E8F6FD",
     padding: "32px 16px", display: "flex", alignItems: "center", justifyContent: "center",
     fontFamily: "inherit",
-    color: "#102a43",
+    color: "#0C3B5A",
   };
   const card: React.CSSProperties = {
     width: "100%", maxWidth: 760,
@@ -264,7 +264,7 @@ export default function VerifyPrescriptionPage() {
                     padding: "16px 18px",
                     borderRadius: 10,
                     border: "none",
-                    background: dispensing ? "#94a3b8" : "#0f766e",
+                    background: dispensing ? "#94a3b8" : "#0369A1",
                     color: "#fff",
                     fontWeight: 700,
                     fontSize: 18,
@@ -295,7 +295,7 @@ export default function VerifyPrescriptionPage() {
             ) : (
               <a
                 href={`/pharmacy/login?returnTo=${encodeURIComponent(`/verify/${code ?? ""}`)}`}
-                style={{ fontSize: 17, color: "#0f766e", fontWeight: 600 }}
+                style={{ fontSize: 17, color: "#0369A1", fontWeight: 600 }}
               >
                 Pharmacist? Sign in to dispense
               </a>

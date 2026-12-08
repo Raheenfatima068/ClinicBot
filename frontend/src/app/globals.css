@@ -8,7 +8,7 @@
 :root {
   color-scheme: light;
 
-  --background: #F0FDFA;
+  --background: #E8F6FD;
   --foreground: #1E293B;
 
   --card: #FFFFFF;
@@ -19,11 +19,11 @@
 
   --border: #e2e8f0;
 
-  --brand: #0F766E;
-  --brand-dark: #115E59;
-  --brand-hover: #0D9488;
-  --brand-soft: #F0FDFA;
-  --brand-border: #99F6E4;
+  --brand: #0369A1;
+  --brand-dark: #075985;
+  --brand-hover: #0284C7;
+  --brand-soft: #E8F6FD;
+  --brand-border: #BAE6FD;
 
   --danger: #dc2626;
   --danger-soft: #fef2f2;
@@ -62,13 +62,13 @@
     0 8px 24px rgb(15 23 42 / 0.08);
 
   --shadow-focus:
-    0 0 0 3px rgb(20 184 166 / 0.15);
+    0 0 0 3px rgb(3 105 161 / 0.15);
 
   /* Friendly aliases for the ClinicBot design palette */
   --cb-primary: var(--brand);
   --cb-primary-dark: var(--brand-dark);
-  --cb-accent: #14B8A6;
-  --cb-navy: #0F172A;
+  --cb-accent: #0EA5E9;
+  --cb-navy: #0C3B5A;
   --cb-text: var(--foreground);
   --cb-muted: var(--muted);
   --cb-background: var(--background);
@@ -111,11 +111,11 @@ body.dark,
 
   --border: #374151;
 
-  --brand: #2dd4bf;
-  --brand-dark: #14b8a6;
-  --brand-hover: #0d9488;
-  --brand-soft: #134e4a;
-  --brand-border: #115e59;
+  --brand: #38BDF8;
+  --brand-dark: #0EA5E9;
+  --brand-hover: #0284C7;
+  --brand-soft: #0C4A6E;
+  --brand-border: #075985;
 
   --danger: #f87171;
   --danger-soft: #451a1a;
@@ -148,7 +148,7 @@ body.dark,
     0 8px 24px rgb(0 0 0 / 0.25);
 
   --shadow-focus:
-    0 0 0 3px rgb(45 212 191 / 0.2);
+    0 0 0 3px rgb(56 189 248 / 0.2);
 }
 
 /* Tailwind theme integration */
@@ -1071,7 +1071,7 @@ select:focus-visible {
 }
 
 .clinicbot-dark .bg-slate-900 {
-  background-color: #0f172a !important;
+  background-color: #0C3B5A !important;
 }
 
 /* Modals */
@@ -1150,13 +1150,13 @@ h1, h2, h3, h4 {
 /* ---------- 3. RICHER COLOURS (light mode) ---------- */
 
 /* Page background: soft teal-to-sky gradient */
-.bg-\[\#F1F8FC\] {
-  background-color: #EAF5F8 !important;
-  background-image: linear-gradient(180deg, #E3F3F7 0%, #F2F9FB 45%, #EAF5F8 100%) !important;
+.bg-\[\#E8F6FD\] {
+  background-color: #E8F6FD !important;
+  background-image: none !important;
 }
 
 /* Headings: deeper navy */
-.text-\[\#102A43\] { color: #08203A !important; }
+.text-\[\#0C3B5A\] { color: #0A3453 !important; }
 
 /* Body text: darker, easier to read */
 .text-\[\#29465D\] { color: #1C3A52 !important; }
@@ -1172,22 +1172,22 @@ h1, h2, h3, h4 {
 }
 
 /* Accent teal: stronger */
-.text-\[\#078A98\] { color: #05707D !important; }
-.text-\[\#087E8B\] { color: #066975 !important; }
+.text-\[\#0369A1\] { color: #075985 !important; }
+.text-\[\#0369A1\] { color: #075985 !important; }
 
 /* Card borders: slightly more defined */
-.border-\[\#E1EDF3\] { border-color: #CFE2EB !important; }
+.border-\[\#D6E8F4\] { border-color: #C4DCEC !important; }
 
 /* Primary buttons: richer teal gradient */
-.bg-\[\#087E8B\] {
-  background-image: linear-gradient(135deg, #087E8B 0%, #0AA3A8 100%) !important;
+.bg-\[\#0369A1\] {
+  background-image: none !important;
 }
-.hover\:bg-\[\#066B78\]:hover {
-  background-image: linear-gradient(135deg, #066B78 0%, #088C93 100%) !important;
+.hover\:bg-\[\#075985\]:hover {
+  background-image: none !important;
 }
 
 /* Stat card icon tiles: stronger tints */
-.bg-cyan-50    { background-color: #CDF1F6 !important; }
+.bg-cyan-50    { background-color: #D6ECFA !important; }
 .bg-amber-50   { background-color: #FDEBC8 !important; }
 .bg-sky-50     { background-color: #D3E8FB !important; }
 .bg-emerald-50 { background-color: #CFF2E1 !important; }
@@ -1196,9 +1196,9 @@ h1, h2, h3, h4 {
 .h-\[3px\] { height: 6px !important; }
 
 /* Sidebar: deeper navy */
-.bg-\[\#0B2545\] {
-  background-color: #071B33 !important;
-  background-image: linear-gradient(180deg, #0A2547 0%, #061629 100%) !important;
+.bg-\[\#0C3B5A\] {
+  background-color: #0A2F4A !important;
+  background-image: none !important;
 }
 
 
@@ -1256,10 +1256,8 @@ html {
   }
 }
 
-h1, h2, h3, h4,
-.font-bold,
-.font-extrabold {
-  font-family: var(--font-heading), var(--font-jakarta), var(--font-urdu), sans-serif !important;
+h1, h2, h3, h4 {
+  font-family: var(--font-heading), var(--font-urdu), Georgia, serif !important;
 }
 
 body {
@@ -1334,16 +1332,16 @@ button { font-size: 16px !important; }
 ===================================================================== */
 
 /* Sidebar brand block: more room, no cramped wrapping */
-aside.bg-\[\#0B2545\] .text-\[10px\],
-aside.bg-\[\#0B2545\] .text-\[11px\] {
+aside.bg-\[\#0C3B5A\] .text-\[10px\],
+aside.bg-\[\#0C3B5A\] .text-\[11px\] {
   font-size: 13px !important;
   letter-spacing: 0.04em;
   line-height: 1.4 !important;
 }
 
 /* Sidebar menu items: slightly larger, easier to tap */
-aside.bg-\[\#0B2545\] a,
-aside.bg-\[\#0B2545\] button {
+aside.bg-\[\#0C3B5A\] a,
+aside.bg-\[\#0C3B5A\] button {
   font-size: 16px !important;
 }
 
@@ -1392,20 +1390,20 @@ body { font-size: 17px !important; }
 }
 
 /* Sidebar: readable sizes and light text on the dark navy background */
-aside.bg-\[\#0B2545\] .text-\[10px\],
-aside.bg-\[\#0B2545\] .text-\[11px\],
-aside.bg-\[\#0B2545\] .text-\[12px\],
-aside.bg-\[\#0B2545\] .text-xs {
+aside.bg-\[\#0C3B5A\] .text-\[10px\],
+aside.bg-\[\#0C3B5A\] .text-\[11px\],
+aside.bg-\[\#0C3B5A\] .text-\[12px\],
+aside.bg-\[\#0C3B5A\] .text-xs {
   font-size: 15px !important;
   letter-spacing: 0.05em;
 }
-aside.bg-\[\#0B2545\] a,
-aside.bg-\[\#0B2545\] button {
+aside.bg-\[\#0C3B5A\] a,
+aside.bg-\[\#0C3B5A\] button {
   font-size: 17px !important;
 }
-aside.bg-\[\#0B2545\] .text-slate-400,
-aside.bg-\[\#0B2545\] .text-slate-500,
-aside.bg-\[\#0B2545\] [class*="text-\[\#"] {
+aside.bg-\[\#0C3B5A\] .text-slate-400,
+aside.bg-\[\#0C3B5A\] .text-slate-500,
+aside.bg-\[\#0C3B5A\] [class*="text-\[\#"] {
   color: #B6C8D8 !important;
 }
 

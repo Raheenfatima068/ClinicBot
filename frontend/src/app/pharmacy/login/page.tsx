@@ -93,7 +93,7 @@ export default function PharmacyLoginPage() {
         background: "#f1f5f9",
         padding: 24,
         fontFamily: "inherit",
-        color: "#0f172a",
+        color: "#0C3B5A",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -139,7 +139,7 @@ export default function PharmacyLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            style={{ marginTop: 24, width: "100%", padding: "15px 16px", borderRadius: 10, border: "none", background: "#0f766e", color: "#fff", fontWeight: 600, fontSize: 17, cursor: "pointer" }}
+            style={{ marginTop: 24, width: "100%", padding: "15px 16px", borderRadius: 10, border: "none", background: "#0369A1", color: "#fff", fontWeight: 600, fontSize: 17, cursor: "pointer" }}
           >
             {loading ? "Signing in..." : "Sign in"}
           </button>

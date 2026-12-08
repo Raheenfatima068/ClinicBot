@@ -131,7 +131,7 @@ export default function PatientHistoryDrawer({
     border: "1px solid #cbd5e1",
     borderRadius: 12,
     background: "#fff",
-    color: "#0f172a",
+    color: "#0C3B5A",
     overflow: "hidden",
   };
   const sectionTitle: CSSProperties = {
@@ -181,7 +181,7 @@ export default function PatientHistoryDrawer({
           cursor: "pointer",
           fontSize: 14,
           fontWeight: 700,
-          color: "#0f172a",
+          color: "#0C3B5A",
           textAlign: "left",
         }}
       >

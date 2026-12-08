@@ -160,23 +160,23 @@ export default function LoginPage() {
     <main className="relative min-h-screen w-full overflow-x-hidden bg-[#f1f6f8] font-sans antialiased">
 
       {/* Background decoration */}
-      <div className="pointer-events-none fixed -left-32 -top-32 h-96 w-96 rounded-full bg-teal-200/30 blur-3xl" />
-      <div className="pointer-events-none fixed -bottom-40 -right-20 h-96 w-96 rounded-full bg-cyan-200/30 blur-3xl" />
+      <div className="pointer-events-none fixed -left-32 -top-32 h-96 w-96 rounded-full bg-sky-200/30 blur-3xl" />
+      <div className="pointer-events-none fixed -bottom-40 -right-20 h-96 w-96 rounded-full bg-sky-200/30 blur-3xl" />
 
       {/* Full-screen layout */}
       <div className="relative grid min-h-screen w-full grid-cols-1 overflow-hidden bg-white lg:grid-cols-2">
 
         {/* LEFT BRANDING PANEL */}
-        <section className="relative hidden min-h-screen flex-col justify-between overflow-hidden bg-[#102d3b] p-12 text-white lg:flex xl:p-16 2xl:p-20">
+        <section className="relative hidden min-h-screen flex-col justify-between overflow-hidden bg-[#0C3B5A] p-12 text-white lg:flex xl:p-16 2xl:p-20">
 
           {/* Decorative circles */}
           <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full border border-white/10" />
           <div className="absolute -right-12 -top-12 h-56 w-56 rounded-full border border-white/10" />
-          <div className="absolute -bottom-40 -left-20 h-96 w-96 rounded-full bg-teal-500/10 blur-2xl" />
+          <div className="absolute -bottom-40 -left-20 h-96 w-96 rounded-full bg-sky-500/10 blur-2xl" />
 
           {/* Branding */}
           <div className="relative z-10 flex items-center gap-4">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-teal-400 text-3xl font-extrabold text-[#102d3b] shadow-lg shadow-teal-900/20">
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-sky-400 text-3xl font-extrabold text-[#0C3B5A] shadow-lg shadow-sky-900/20">
               C
             </div>
 
@@ -184,7 +184,7 @@ export default function LoginPage() {
               <h1 className="text-3xl font-extrabold tracking-tight">
                 ClinicBot
               </h1>
-              <p className="mt-1 text-sm font-semibold tracking-[0.2em] text-teal-200">
+              <p className="mt-1 text-sm font-semibold tracking-[0.2em] text-sky-200">
                 CLINICAL INTAKE AGENT
               </p>
             </div>
@@ -193,14 +193,14 @@ export default function LoginPage() {
           {/* Main content */}
           <div className="relative z-10 my-12">
 
-            <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-teal-300/20 bg-teal-300/10 px-5 py-3 text-sm font-semibold text-teal-200">
-              <span className="h-2.5 w-2.5 rounded-full bg-teal-400" />
+            <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-sky-300/20 bg-sky-300/10 px-5 py-3 text-sm font-semibold text-sky-200">
+              <span className="h-2.5 w-2.5 rounded-full bg-sky-400" />
               Smarter Clinical Workflows
             </div>
 
             <h2 className="max-w-2xl text-5xl font-extrabold leading-[1.2] tracking-tight xl:text-6xl 2xl:text-7xl">
               Better patient
-              <span className="block text-teal-300">
+              <span className="block text-sky-300">
                 conversations.
               </span>
               Better clinical care.
@@ -216,8 +216,8 @@ export default function LoginPage() {
             <div className="mt-10 max-w-2xl space-y-5">
 
               {/* Feature 1 */}
-              <div className="flex items-center gap-5 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm transition duration-200 hover:border-teal-300/30 hover:bg-white/10">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-teal-400/15 text-teal-300">
+              <div className="flex items-center gap-5 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm transition duration-200 hover:border-sky-300/30 hover:bg-white/10">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-sky-400/15 text-sky-300">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-7 w-7">
                     <path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-3" />
                     <path d="M8 3h8v4H8zM7 12h10M7 16h7" />
@@ -235,8 +235,8 @@ export default function LoginPage() {
               </div>
 
               {/* Feature 2 */}
-              <div className="flex items-center gap-5 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm transition duration-200 hover:border-teal-300/30 hover:bg-white/10">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-teal-400/15 text-teal-300">
+              <div className="flex items-center gap-5 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm transition duration-200 hover:border-sky-300/30 hover:bg-white/10">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-sky-400/15 text-sky-300">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-7 w-7">
                     <path d="M12 3v18M3 12h18" />
                     <path d="m5 5 14 14M19 5 5 19" opacity=".45" />
@@ -254,8 +254,8 @@ export default function LoginPage() {
               </div>
 
               {/* Feature 3 */}
-              <div className="flex items-center gap-5 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm transition duration-200 hover:border-teal-300/30 hover:bg-white/10">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-teal-400/15 text-teal-300">
+              <div className="flex items-center gap-5 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm transition duration-200 hover:border-sky-300/30 hover:bg-white/10">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-sky-400/15 text-sky-300">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-7 w-7">
                     <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
                     <path d="m9 12 2 2 4-4" />
@@ -291,12 +291,12 @@ export default function LoginPage() {
 
           {/* Mobile branding */}
           <div className="mb-12 flex items-center justify-center gap-4 lg:hidden">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#102d3b] text-3xl font-extrabold text-teal-300">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0C3B5A] text-3xl font-extrabold text-sky-300">
               C
             </div>
 
             <div>
-              <h1 className="text-3xl font-extrabold text-[#102d3b]">
+              <h1 className="text-3xl font-extrabold text-[#0C3B5A]">
                 ClinicBot
               </h1>
               <p className="mt-1 text-sm font-semibold tracking-wider text-slate-500">
@@ -307,7 +307,7 @@ export default function LoginPage() {
 
           {/* Login heading */}
           <div className="mb-10">
-            <div className="mb-6 inline-flex items-center gap-3 rounded-full bg-teal-50 px-4 py-2 text-sm font-bold text-teal-700">
+            <div className="mb-6 inline-flex items-center gap-3 rounded-full bg-sky-50 px-4 py-2 text-sm font-bold text-sky-700">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5">
                 <rect x="4" y="10" width="16" height="11" rx="2" />
                 <path d="M8 10V7a4 4 0 0 1 8 0v3" />
@@ -315,7 +315,7 @@ export default function LoginPage() {
               SECURE PORTAL
             </div>
 
-            <h2 className="text-4xl font-extrabold tracking-tight text-[#102d3b] sm:text-5xl">
+            <h2 className="text-4xl font-extrabold tracking-tight text-[#0C3B5A] sm:text-5xl">
               Welcome back
             </h2>
 
@@ -352,7 +352,7 @@ export default function LoginPage() {
                   required
                   autoComplete="username"
                   disabled={loading}
-                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-5 pl-14 pr-5 text-base text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-teal-500 focus:bg-white focus:ring-4 focus:ring-teal-500/10 disabled:opacity-60"
+                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-5 pl-14 pr-5 text-base text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-sky-500 focus:bg-white focus:ring-4 focus:ring-sky-500/10 disabled:opacity-60"
                 />
               </div>
             </div>
@@ -381,7 +381,7 @@ export default function LoginPage() {
                   required
                   autoComplete="current-password"
                   disabled={loading}
-                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-5 pl-14 pr-14 text-base text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-teal-500 focus:bg-white focus:ring-4 focus:ring-teal-500/10 disabled:opacity-60"
+                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-5 pl-14 pr-14 text-base text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-sky-500 focus:bg-white focus:ring-4 focus:ring-sky-500/10 disabled:opacity-60"
                 />
 
                 <button
@@ -389,7 +389,7 @@ export default function LoginPage() {
                   onClick={() => setShowPassword(!showPassword)}
                   disabled={loading}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-5 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-teal-600 disabled:opacity-50"
+                  className="absolute right-5 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-sky-600 disabled:opacity-50"
                 >
                   {showPassword ? (
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-6 w-6">
@@ -410,7 +410,7 @@ export default function LoginPage() {
               <div className="mt-4 text-right">
                 <Link
                   href="/patient/forgot-password"
-                  className="text-base font-semibold text-teal-700 transition hover:text-teal-900 hover:underline"
+                  className="text-base font-semibold text-sky-700 transition hover:text-sky-900 hover:underline"
                 >
                   Forgot password?
                 </Link>
@@ -439,7 +439,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="group flex w-full items-center justify-center gap-3 rounded-2xl bg-[#102d3b] px-6 py-5 text-lg font-bold text-white shadow-xl shadow-[#102d3b]/15 transition duration-200 hover:-translate-y-0.5 hover:bg-[#174657] hover:shadow-2xl disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+              className="group flex w-full items-center justify-center gap-3 rounded-2xl bg-[#0C3B5A] px-6 py-5 text-lg font-bold text-white shadow-xl shadow-[#0C3B5A]/15 transition duration-200 hover:-translate-y-0.5 hover:bg-[#174657] hover:shadow-2xl disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
             >
               {loading ? (
                 <>
@@ -460,7 +460,7 @@ export default function LoginPage() {
           {/* Access information */}
           <div className="mt-10 rounded-2xl border border-slate-100 bg-slate-50 p-6">
             <div className="flex items-start gap-4">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="mt-1 h-6 w-6 shrink-0 text-teal-700">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="mt-1 h-6 w-6 shrink-0 text-sky-700">
                 <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
                 <path d="m9 12 2 2 4-4" />
               </svg>

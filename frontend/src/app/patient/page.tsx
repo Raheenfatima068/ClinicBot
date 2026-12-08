@@ -8,7 +8,7 @@ export default function PatientAccessPage() {
   const router = useRouter();
 
   return (
-    <main className="min-h-screen bg-[#F0FDFA] text-[#1E293B]">
+    <main className="min-h-screen bg-[#E8F6FD] text-[#1E293B]">
 
       {/* ================= HEADER ================= */}
       <header className="sticky top-0 z-20 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
@@ -18,10 +18,10 @@ export default function PatientAccessPage() {
           <Logo size={48} subtitle="Clinical Intake Agent" />
 
           {/* Portal Status */}
-          <div className="hidden items-center gap-2 rounded-full bg-teal-50 px-4 py-2 sm:flex">
-            <span className="h-2 w-2 rounded-full bg-[#0F766E]" />
+          <div className="hidden items-center gap-2 rounded-full bg-sky-50 px-4 py-2 sm:flex">
+            <span className="h-2 w-2 rounded-full bg-[#0369A1]" />
 
-            <span className="text-sm font-semibold text-[#0F766E]">
+            <span className="text-sm font-semibold text-[#0369A1]">
               Patient Portal
             </span>
           </div>
@@ -35,9 +35,9 @@ export default function PatientAccessPage() {
         {/* Background Decorations */}
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(20,184,166,0.12),_transparent_38%)]" />
 
-        <div className="absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-teal-400/10 blur-3xl" />
+        <div className="absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-sky-400/10 blur-3xl" />
 
-        <div className="absolute -right-32 top-1/3 h-80 w-80 rounded-full bg-cyan-400/10 blur-3xl" />
+        <div className="absolute -right-32 top-1/3 h-80 w-80 rounded-full bg-sky-400/10 blur-3xl" />
 
         <div className="relative mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
 
@@ -47,15 +47,15 @@ export default function PatientAccessPage() {
             <div>
 
               {/* Badge */}
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-teal-200 bg-white/80 px-4 py-2 text-sm font-semibold text-[#0F766E] shadow-sm">
-                <span className="h-2 w-2 rounded-full bg-[#14B8A6]" />
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white/80 px-4 py-2 text-sm font-semibold text-[#0369A1] shadow-sm">
+                <span className="h-2 w-2 rounded-full bg-[#0EA5E9]" />
                 Pre-Consultation Patient Portal
               </div>
 
               {/* Heading */}
-              <h2 className="text-4xl font-bold leading-tight tracking-tight text-[#0F172A] sm:text-5xl xl:text-[3.5rem]">
+              <h2 className="text-4xl font-bold leading-tight tracking-tight text-[#0C3B5A] sm:text-5xl xl:text-[3.5rem]">
                 Prepare for your
-                <span className="mt-2 block text-[#0F766E]">
+                <span className="mt-2 block text-[#0369A1]">
                   doctor consultation.
                 </span>
               </h2>
@@ -73,11 +73,11 @@ export default function PatientAccessPage() {
                 {/* Simple */}
                 <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
 
-                  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-lg font-bold text-[#0F766E]">
+                  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-lg font-bold text-[#0369A1]">
                     ✓
                   </div>
 
-                  <p className="text-sm font-bold text-[#0F172A]">
+                  <p className="text-sm font-bold text-[#0C3B5A]">
                     Simple
                   </p>
 
@@ -89,11 +89,11 @@ export default function PatientAccessPage() {
                 {/* Secure */}
                 <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
 
-                  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-lg font-bold text-[#0F766E]">
+                  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-lg font-bold text-[#0369A1]">
                     ✓
                   </div>
 
-                  <p className="text-sm font-bold text-[#0F172A]">
+                  <p className="text-sm font-bold text-[#0C3B5A]">
                     Secure
                   </p>
 
@@ -105,11 +105,11 @@ export default function PatientAccessPage() {
                 {/* Doctor Reviewed */}
                 <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
 
-                  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-lg font-bold text-[#0F766E]">
+                  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-lg font-bold text-[#0369A1]">
                     ✓
                   </div>
 
-                  <p className="text-sm font-bold text-[#0F172A]">
+                  <p className="text-sm font-bold text-[#0C3B5A]">
                     Doctor Reviewed
                   </p>
 
@@ -129,12 +129,12 @@ export default function PatientAccessPage() {
                 {/* Card Heading */}
                 <div className="mb-8">
 
-                  <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-teal-50 px-3 py-1.5 text-xs font-semibold text-[#0F766E]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#0F766E]" />
+                  <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-sky-50 px-3 py-1.5 text-xs font-semibold text-[#0369A1]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#0369A1]" />
                     PATIENT ACCESS
                   </div>
 
-                  <h3 className="text-2xl font-bold leading-snug tracking-tight text-[#0F172A]">
+                  <h3 className="text-2xl font-bold leading-snug tracking-tight text-[#0C3B5A]">
                     How would you like to continue?
                   </h3>
 
@@ -151,17 +151,17 @@ export default function PatientAccessPage() {
                   <button
                     type="button"
                     onClick={() => router.push("/patient/login")}
-                    className="group flex w-full items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 p-5 text-left transition-all duration-300 hover:border-[#0F766E]/40 hover:bg-teal-50 hover:shadow-md focus:outline-none focus:ring-4 focus:ring-teal-500/10"
+                    className="group flex w-full items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 p-5 text-left transition-all duration-300 hover:border-[#0369A1]/40 hover:bg-sky-50 hover:shadow-md focus:outline-none focus:ring-4 focus:ring-sky-500/10"
                   >
 
                     <div className="flex items-center gap-4">
 
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0F172A] text-lg font-bold text-white shadow-md transition group-hover:bg-[#0F766E]">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0C3B5A] text-lg font-bold text-white shadow-md transition group-hover:bg-[#0369A1]">
                         →
                       </div>
 
                       <div>
-                        <p className="font-bold text-[#0F172A]">
+                        <p className="font-bold text-[#0C3B5A]">
                           Returning Patient
                         </p>
 
@@ -172,7 +172,7 @@ export default function PatientAccessPage() {
 
                     </div>
 
-                    <span className="text-xl text-slate-400 transition duration-300 group-hover:translate-x-1 group-hover:text-[#0F766E]">
+                    <span className="text-xl text-slate-400 transition duration-300 group-hover:translate-x-1 group-hover:text-[#0369A1]">
                       →
                     </span>
 
@@ -182,17 +182,17 @@ export default function PatientAccessPage() {
                   <button
                     type="button"
                     onClick={() => router.push("/patient/register")}
-                    className="group flex w-full items-center justify-between rounded-2xl border border-slate-200 bg-white p-5 text-left transition-all duration-300 hover:border-[#0F766E]/40 hover:bg-teal-50 hover:shadow-md focus:outline-none focus:ring-4 focus:ring-teal-500/10"
+                    className="group flex w-full items-center justify-between rounded-2xl border border-slate-200 bg-white p-5 text-left transition-all duration-300 hover:border-[#0369A1]/40 hover:bg-sky-50 hover:shadow-md focus:outline-none focus:ring-4 focus:ring-sky-500/10"
                   >
 
                     <div className="flex items-center gap-4">
 
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0F766E] text-xl font-bold text-white shadow-md transition group-hover:bg-[#115E59]">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0369A1] text-xl font-bold text-white shadow-md transition group-hover:bg-[#075985]">
                         +
                       </div>
 
                       <div>
-                        <p className="font-bold text-[#0F172A]">
+                        <p className="font-bold text-[#0C3B5A]">
                           New Patient
                         </p>
 
@@ -203,7 +203,7 @@ export default function PatientAccessPage() {
 
                     </div>
 
-                    <span className="text-xl text-slate-400 transition duration-300 group-hover:translate-x-1 group-hover:text-[#0F766E]">
+                    <span className="text-xl text-slate-400 transition duration-300 group-hover:translate-x-1 group-hover:text-[#0369A1]">
                       →
                     </span>
 
@@ -233,14 +233,14 @@ export default function PatientAccessPage() {
                 <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs font-medium text-slate-400">
 
                   <span className="flex items-center gap-1.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#0F766E]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#0369A1]" />
                     Secure access
                   </span>
 
                   <span className="h-1 w-1 rounded-full bg-slate-300" />
 
                   <span className="flex items-center gap-1.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#0F766E]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#0369A1]" />
                     Doctor reviewed
                   </span>
 

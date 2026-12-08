@@ -210,8 +210,8 @@ export default function MedicalProfilePage() {
 
   if (loading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#F0FDFA]">
-        <p className="font-semibold text-[#0F766E]">
+      <main className="flex min-h-screen items-center justify-center bg-[#E8F6FD]">
+        <p className="font-semibold text-[#0369A1]">
           Loading your medical profile...
         </p>
       </main>
@@ -219,14 +219,14 @@ export default function MedicalProfilePage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#F0FDFA] text-[#1E293B]">
+    <main className="min-h-screen bg-[#E8F6FD] text-[#1E293B]">
 
       {/* Header */}
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
           <Logo size={48} subtitle="Clinical Intake Agent" />
 
-          <span className="rounded-full bg-teal-50 px-4 py-2 text-sm font-semibold text-[#0F766E]">
+          <span className="rounded-full bg-sky-50 px-4 py-2 text-sm font-semibold text-[#0369A1]">
             Patient Portal
           </span>
         </div>
@@ -238,17 +238,17 @@ export default function MedicalProfilePage() {
         <button
           type="button"
           onClick={() => router.push("/patient/intake")}
-          className="mb-6 text-sm font-semibold text-[#0F766E] hover:underline"
+          className="mb-6 text-sm font-semibold text-[#0369A1] hover:underline"
         >
           ← Back to Patient Intake
         </button>
 
         <div className="mb-8">
-          <span className="rounded-full bg-teal-100 px-4 py-2 text-xs font-bold text-[#0F766E]">
+          <span className="rounded-full bg-sky-100 px-4 py-2 text-xs font-bold text-[#0369A1]">
             PATIENT HEALTH RECORD
           </span>
 
-          <h1 className="mt-5 text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl">
+          <h1 className="mt-5 text-3xl font-bold tracking-tight text-[#0C3B5A] sm:text-4xl">
             My Medical Profile
           </h1>
 
@@ -277,7 +277,7 @@ export default function MedicalProfilePage() {
 
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-xl font-bold text-[#0F172A]">
+              <h2 className="text-xl font-bold text-[#0C3B5A]">
                 Medical History
               </h2>
               <p className="mt-1 text-sm text-slate-500">
@@ -288,7 +288,7 @@ export default function MedicalProfilePage() {
             <button
               type="button"
               onClick={addMedicalHistory}
-              className="rounded-xl bg-teal-50 px-4 py-2 text-sm font-bold text-[#0F766E] hover:bg-teal-100"
+              className="rounded-xl bg-sky-50 px-4 py-2 text-sm font-bold text-[#0369A1] hover:bg-sky-100"
             >
               + Add History
             </button>
@@ -338,7 +338,7 @@ export default function MedicalProfilePage() {
                         updated[index].history_type = e.target.value;
                         setMedicalHistories(updated);
                       }}
-                      className="w-full rounded-xl border border-slate-300 bg-white p-3 outline-none focus:border-teal-600"
+                      className="w-full rounded-xl border border-slate-300 bg-white p-3 outline-none focus:border-sky-600"
                     >
                       <option value="condition">Chronic Condition</option>
                       <option value="surgery">Previous Surgery</option>
@@ -359,7 +359,7 @@ export default function MedicalProfilePage() {
                         setMedicalHistories(updated);
                       }}
                       placeholder="e.g. Asthma"
-                      className="w-full rounded-xl border border-slate-300 bg-white p-3 outline-none focus:border-teal-600"
+                      className="w-full rounded-xl border border-slate-300 bg-white p-3 outline-none focus:border-sky-600"
                     />
                   </div>
 
@@ -377,7 +377,7 @@ export default function MedicalProfilePage() {
                       }}
                       placeholder="Enter diagnosis, dates, or other relevant details..."
                       rows={3}
-                      className="w-full rounded-xl border border-slate-300 bg-white p-3 outline-none focus:border-teal-600"
+                      className="w-full rounded-xl border border-slate-300 bg-white p-3 outline-none focus:border-sky-600"
                     />
                   </div>
                 </div>
@@ -391,7 +391,7 @@ export default function MedicalProfilePage() {
 
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-xl font-bold text-[#0F172A]">
+              <h2 className="text-xl font-bold text-[#0C3B5A]">
                 Daily Medications
               </h2>
               <p className="mt-1 text-sm text-slate-500">
@@ -402,7 +402,7 @@ export default function MedicalProfilePage() {
             <button
               type="button"
               onClick={addMedication}
-              className="rounded-xl bg-teal-50 px-4 py-2 text-sm font-bold text-[#0F766E] hover:bg-teal-100"
+              className="rounded-xl bg-sky-50 px-4 py-2 text-sm font-bold text-[#0369A1] hover:bg-sky-100"
             >
               + Add Medication
             </button>
@@ -452,7 +452,7 @@ export default function MedicalProfilePage() {
                         setMedications(updated);
                       }}
                       placeholder="Medicine name"
-                      className="w-full rounded-xl border border-slate-300 bg-white p-3 outline-none focus:border-teal-600"
+                      className="w-full rounded-xl border border-slate-300 bg-white p-3 outline-none focus:border-sky-600"
                     />
                   </div>
 
@@ -468,7 +468,7 @@ export default function MedicalProfilePage() {
                         setMedications(updated);
                       }}
                       placeholder="e.g. 10 mg"
-                      className="w-full rounded-xl border border-slate-300 bg-white p-3 outline-none focus:border-teal-600"
+                      className="w-full rounded-xl border border-slate-300 bg-white p-3 outline-none focus:border-sky-600"
                     />
                   </div>
 
@@ -484,7 +484,7 @@ export default function MedicalProfilePage() {
                         setMedications(updated);
                       }}
                       placeholder="e.g. Once daily"
-                      className="w-full rounded-xl border border-slate-300 bg-white p-3 outline-none focus:border-teal-600"
+                      className="w-full rounded-xl border border-slate-300 bg-white p-3 outline-none focus:border-sky-600"
                     />
                   </div>
                 </div>
@@ -498,7 +498,7 @@ export default function MedicalProfilePage() {
 
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-xl font-bold text-[#0F172A]">
+              <h2 className="text-xl font-bold text-[#0C3B5A]">
                 Allergies
               </h2>
               <p className="mt-1 text-sm text-slate-500">
@@ -509,7 +509,7 @@ export default function MedicalProfilePage() {
             <button
               type="button"
               onClick={addAllergy}
-              className="rounded-xl bg-teal-50 px-4 py-2 text-sm font-bold text-[#0F766E] hover:bg-teal-100"
+              className="rounded-xl bg-sky-50 px-4 py-2 text-sm font-bold text-[#0369A1] hover:bg-sky-100"
             >
               + Add Allergy
             </button>
@@ -559,7 +559,7 @@ export default function MedicalProfilePage() {
                         setAllergies(updated);
                       }}
                       placeholder="e.g. Peanuts"
-                      className="w-full rounded-xl border border-slate-300 bg-white p-3 outline-none focus:border-teal-600"
+                      className="w-full rounded-xl border border-slate-300 bg-white p-3 outline-none focus:border-sky-600"
                     />
                   </div>
 
@@ -575,7 +575,7 @@ export default function MedicalProfilePage() {
                         setAllergies(updated);
                       }}
                       placeholder="e.g. Skin rash"
-                      className="w-full rounded-xl border border-slate-300 bg-white p-3 outline-none focus:border-teal-600"
+                      className="w-full rounded-xl border border-slate-300 bg-white p-3 outline-none focus:border-sky-600"
                     />
                   </div>
                 </div>
@@ -608,7 +608,7 @@ export default function MedicalProfilePage() {
             type="button"
             onClick={saveMedicalProfile}
             disabled={saving}
-            className="rounded-xl bg-[#0F766E] px-8 py-3 font-bold text-white shadow-lg shadow-teal-900/10 transition hover:bg-[#115E59] disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-xl bg-[#0369A1] px-8 py-3 font-bold text-white shadow-lg shadow-sky-900/10 transition hover:bg-[#075985] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {saving ? "Saving..." : "Save Medical Profile"}
           </button>

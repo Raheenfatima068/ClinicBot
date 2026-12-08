@@ -78,17 +78,17 @@ export default function PatientRegisterPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#F0FDFA]">
+    <main className="min-h-screen bg-[#E8F6FD]">
       <div className="grid min-h-screen lg:grid-cols-2">
 
         {/* ================= BRANDING PANEL ================= */}
-        <section className="relative hidden overflow-hidden bg-[#0F172A] lg:flex">
+        <section className="relative hidden overflow-hidden bg-[#0C3B5A] lg:flex">
 
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(20,184,166,0.20),_transparent_45%)]" />
 
-          <div className="absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-teal-400/10 blur-3xl" />
+          <div className="absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-sky-400/10 blur-3xl" />
 
-          <div className="absolute -right-32 top-1/2 h-80 w-80 rounded-full bg-teal-500/10 blur-3xl" />
+          <div className="absolute -right-32 top-1/2 h-80 w-80 rounded-full bg-sky-500/10 blur-3xl" />
 
           <div className="relative z-10 flex w-full flex-col justify-between p-12 xl:p-16">
 
@@ -98,14 +98,14 @@ export default function PatientRegisterPage() {
             {/* Main Content */}
             <div className="max-w-xl">
 
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-teal-400/20 bg-teal-400/10 px-4 py-2 text-sm font-medium text-teal-300">
-                <span className="h-2 w-2 rounded-full bg-teal-400" />
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-sky-400/20 bg-sky-400/10 px-4 py-2 text-sm font-medium text-sky-300">
+                <span className="h-2 w-2 rounded-full bg-sky-400" />
                 Patient Portal
               </div>
 
               <h2 className="text-4xl font-bold leading-tight text-white xl:text-5xl">
                 Start your
-                <span className="mt-2 block text-teal-300">
+                <span className="mt-2 block text-sky-300">
                   pre-consultation.
                 </span>
               </h2>
@@ -120,7 +120,7 @@ export default function PatientRegisterPage() {
               <div className="mt-10 space-y-6">
 
                 <div className="flex items-start gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-teal-400/10 bg-white/5 text-lg text-teal-300">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-400/10 bg-white/5 text-lg text-sky-300">
                     ✓
                   </div>
 
@@ -136,7 +136,7 @@ export default function PatientRegisterPage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-teal-400/10 bg-white/5 text-lg text-teal-300">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-400/10 bg-white/5 text-lg text-sky-300">
                     ✓
                   </div>
 
@@ -152,7 +152,7 @@ export default function PatientRegisterPage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-teal-400/10 bg-white/5 text-lg text-teal-300">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-400/10 bg-white/5 text-lg text-sky-300">
                     ✓
                   </div>
 
@@ -186,12 +186,12 @@ export default function PatientRegisterPage() {
 
             {/* Mobile Branding */}
             <div className="mb-10 flex items-center gap-3 lg:hidden">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0F766E] text-xl font-bold text-white shadow-lg shadow-teal-900/10">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0369A1] text-xl font-bold text-white shadow-lg shadow-sky-900/10">
                 C
               </div>
 
               <div>
-                <h1 className="text-xl font-bold text-[#0F172A]">
+                <h1 className="text-xl font-bold text-[#0C3B5A]">
                   ClinicBot
                 </h1>
 
@@ -204,12 +204,12 @@ export default function PatientRegisterPage() {
             {/* Heading */}
             <div className="mb-8">
 
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-teal-50 px-3 py-1.5 text-xs font-semibold text-[#0F766E]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#0F766E]" />
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-sky-50 px-3 py-1.5 text-xs font-semibold text-[#0369A1]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#0369A1]" />
                 PATIENT PORTAL
               </div>
 
-              <h2 className="text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl">
+              <h2 className="text-3xl font-bold tracking-tight text-[#0C3B5A] sm:text-4xl">
                 Create your account
               </h2>
 
@@ -222,7 +222,7 @@ export default function PatientRegisterPage() {
             <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xl shadow-slate-900/[0.04] sm:p-8">
 
               <div className="mb-7">
-                <h3 className="text-lg font-bold text-[#0F172A]">
+                <h3 className="text-lg font-bold text-[#0C3B5A]">
                   Patient registration
                 </h3>
 
@@ -255,7 +255,7 @@ export default function PatientRegisterPage() {
                     placeholder="Enter your full name"
                     autoComplete="name"
                     required
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-[#0F766E] focus:bg-white focus:ring-4 focus:ring-teal-500/10"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-[#0369A1] focus:bg-white focus:ring-4 focus:ring-sky-500/10"
                   />
                 </div>
 
@@ -278,7 +278,7 @@ export default function PatientRegisterPage() {
                     placeholder="you@example.com"
                     autoComplete="email"
                     required
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-[#0F766E] focus:bg-white focus:ring-4 focus:ring-teal-500/10"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-[#0369A1] focus:bg-white focus:ring-4 focus:ring-sky-500/10"
                   />
                 </div>
 
@@ -301,7 +301,7 @@ export default function PatientRegisterPage() {
                     placeholder="Create a password"
                     autoComplete="new-password"
                     required
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-[#0F766E] focus:bg-white focus:ring-4 focus:ring-teal-500/10"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-[#0369A1] focus:bg-white focus:ring-4 focus:ring-sky-500/10"
                   />
 
                   <p className="mt-2 text-xs text-slate-400">
@@ -328,7 +328,7 @@ export default function PatientRegisterPage() {
                     placeholder="Re-enter your password"
                     autoComplete="new-password"
                     required
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-[#0F766E] focus:bg-white focus:ring-4 focus:ring-teal-500/10"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-[#0369A1] focus:bg-white focus:ring-4 focus:ring-sky-500/10"
                   />
                 </div>
 
@@ -368,7 +368,7 @@ export default function PatientRegisterPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex w-full items-center justify-center rounded-xl bg-[#0F766E] px-4 py-3.5 text-sm font-semibold text-white shadow-lg shadow-teal-900/10 transition-all hover:bg-[#115E59] hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-teal-500/20 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex w-full items-center justify-center rounded-xl bg-[#0369A1] px-4 py-3.5 text-sm font-semibold text-white shadow-lg shadow-sky-900/10 transition-all hover:bg-[#075985] hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-sky-500/20 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {loading ? (
                     <span className="flex items-center gap-2">
@@ -392,7 +392,7 @@ export default function PatientRegisterPage() {
                 <button
                   type="button"
                   onClick={() => router.push("/patient/login")}
-                  className="mt-2 text-sm font-semibold text-[#0F766E] transition hover:text-[#115E59]"
+                  className="mt-2 text-sm font-semibold text-[#0369A1] transition hover:text-[#075985]"
                 >
                   Sign in to Patient Portal →
                 </button>
@@ -410,7 +410,7 @@ export default function PatientRegisterPage() {
             <button
               type="button"
               onClick={() => router.push("/patient")}
-              className="mx-auto mt-5 block text-xs font-medium text-slate-500 transition hover:text-[#0F766E]"
+              className="mx-auto mt-5 block text-xs font-medium text-slate-500 transition hover:text-[#0369A1]"
             >
               ← Back to Patient Portal
             </button>
