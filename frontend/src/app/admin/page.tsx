@@ -56,10 +56,10 @@ const SPECIALTIES = [
 ];
 
 const inputClass =
-  "w-full rounded-xl border border-[#DCE8EE] bg-white px-4 py-3 text-sm text-[#102A43] outline-none transition placeholder:text-slate-400 focus:border-[#0F766E] focus:ring-4 focus:ring-teal-50";
+  "w-full rounded-xl border border-[#CFE3F1] bg-white px-4 py-3 text-sm text-[#0C3B5A] outline-none transition placeholder:text-slate-400 focus:border-[#0369A1] focus:ring-4 focus:ring-sky-50";
 
 const cardClass =
-  "rounded-2xl border border-[#DCE8EE] bg-white shadow-[0_3px_14px_rgba(8,47,73,0.035)]";
+  "rounded-2xl border border-[#CFE3F1] bg-white shadow-[0_3px_14px_rgba(8,47,73,0.035)]";
 
 type AuditLogItem = {
   id: number;
@@ -176,14 +176,14 @@ function AuditLogCard() {
   const from = total === 0 ? 0 : offset + 1;
   const to = Math.min(offset + AUDIT_PAGE_SIZE, total);
   const buttonClass =
-    "rounded-xl border border-[#DCE8EE] bg-white px-3 py-2 text-sm font-semibold text-[#102A43] transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50";
+    "rounded-xl border border-[#CFE3F1] bg-white px-3 py-2 text-sm font-semibold text-[#0C3B5A] transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50";
 
   return (
     <section
       id="audit-log"
       className={`${cardClass} mb-8 scroll-mt-28 overflow-hidden`}
     >
-      <div className="border-b border-[#DCE8EE] p-5 sm:p-7">
+      <div className="border-b border-[#CFE3F1] p-5 sm:p-7">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
@@ -192,7 +192,7 @@ function AuditLogCard() {
                 Security
               </p>
             </div>
-            <h2 className="mt-2 text-lg font-bold text-[#102A43]">
+            <h2 className="mt-2 text-lg font-bold text-[#0C3B5A]">
               Audit log
             </h2>
             <p className="mt-1 text-sm text-[#52667A]">
@@ -209,7 +209,7 @@ function AuditLogCard() {
                 setAction(e.target.value);
               }}
               aria-label="Filter by action"
-              className="rounded-xl border border-[#DCE8EE] bg-white px-3 py-2 text-sm text-[#102A43] outline-none focus:border-[#0F766E]"
+              className="rounded-xl border border-[#CFE3F1] bg-white px-3 py-2 text-sm text-[#0C3B5A] outline-none focus:border-[#0369A1]"
             >
               <option value="">All actions</option>
               {AUDIT_ACTIONS.map((name) => (
@@ -232,7 +232,7 @@ function AuditLogCard() {
       <div className="overflow-x-auto">
         <table className="w-full min-w-[700px] text-left text-sm">
           <thead>
-            <tr className="border-b border-[#DCE8EE] bg-[#F4F8FA] text-[11px] font-bold uppercase tracking-[0.12em] text-[#52667A]">
+            <tr className="border-b border-[#CFE3F1] bg-[#F4F8FA] text-[11px] font-bold uppercase tracking-[0.12em] text-[#52667A]">
               <th className="px-5 py-3 sm:px-7">Time</th>
               <th className="px-3 py-3">User</th>
               <th className="px-3 py-3">Action</th>
@@ -276,7 +276,7 @@ function AuditLogCard() {
                   <td className="whitespace-nowrap px-3 py-3 text-[#334155]">
                     {item.role ?? "unknown"} #{item.user_id ?? "-"}
                   </td>
-                  <td className="whitespace-nowrap px-3 py-3 font-semibold text-[#102A43]">
+                  <td className="whitespace-nowrap px-3 py-3 font-semibold text-[#0C3B5A]">
                     {item.action}
                   </td>
                   <td className="whitespace-nowrap px-3 py-3 text-[#334155]">
@@ -304,7 +304,7 @@ function AuditLogCard() {
         </table>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DCE8EE] px-5 py-4 sm:px-7">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#CFE3F1] px-5 py-4 sm:px-7">
         <p className="text-sm text-[#52667A]">
           Showing {from} to {to} of {total}
         </p>
@@ -690,8 +690,8 @@ export default function AdminDashboard() {
       value: dashboard?.statistics.total_patients ?? 0,
       note: "Registered patient accounts",
       icon: "P",
-      iconStyle: "bg-[#E7F7F4] text-[#0F766E]",
-      accent: "border-l-[#0F766E]",
+      iconStyle: "bg-[#E7F7F4] text-[#0369A1]",
+      accent: "border-l-[#0369A1]",
     },
     {
       label: "Total Doctors",
@@ -741,7 +741,7 @@ export default function AdminDashboard() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F3F8FB] font-sans text-[#102A43] antialiased">
+    <div className="min-h-screen bg-[#EEF6FC] font-sans text-[#0C3B5A] antialiased">
       {/* Success notification */}
       {showSuccessToast && (
         <div
@@ -770,7 +770,7 @@ export default function AdminDashboard() {
           aria-label="ClinicBot home"
           className="flex h-[88px] shrink-0 items-center gap-3 border-b border-white/10 px-7"
         >
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#2DD4BF] text-xl font-extrabold text-[#082F49] shadow-lg shadow-teal-950/20">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#38BDF8] text-xl font-extrabold text-[#082F49] shadow-lg shadow-sky-950/20">
             C
           </div>
           <div>
@@ -805,7 +805,7 @@ export default function AdminDashboard() {
 
           <div className="mt-10 rounded-2xl border border-white/10 bg-white/[0.06] p-4">
             <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-[#2DD4BF]" />
+              <span className="h-2 w-2 rounded-full bg-[#38BDF8]" />
               <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#9FF5E8]">
                 Access Level
               </p>
@@ -821,7 +821,7 @@ export default function AdminDashboard() {
 
         <div className="border-t border-white/10 p-4">
           <div className="mb-3 flex items-center gap-3 rounded-xl bg-white/[0.07] p-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-teal-200/20 bg-[#0F766E] text-xs font-bold text-white">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-sky-200/20 bg-[#0369A1] text-xs font-bold text-white">
               {dashboard ? adminInitials : "AD"}
             </div>
             <div className="min-w-0 flex-1">
@@ -846,17 +846,17 @@ export default function AdminDashboard() {
 
       {/* Main content */}
       <div className="lg:pl-[270px]">
-        <header className="sticky top-0 z-30 border-b border-[#DCE8EE] bg-white/95 backdrop-blur-xl">
+        <header className="sticky top-0 z-30 border-b border-[#CFE3F1] bg-white/95 backdrop-blur-xl">
           <div className="flex min-h-[88px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
             <div className="flex items-center gap-3">
               <div className="lg:hidden">
                 <Logo size={38} showText={false} />
               </div>
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#0F766E]">
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#0369A1]">
                   Administration Portal
                 </p>
-                <h2 className="mt-1 text-lg font-bold tracking-tight text-[#102A43] sm:text-xl">
+                <h2 className="mt-1 text-lg font-bold tracking-tight text-[#0C3B5A] sm:text-xl">
                   Admin Dashboard
                 </h2>
               </div>
@@ -867,7 +867,7 @@ export default function AdminDashboard() {
                 type="button"
                 onClick={handleRefresh}
                 disabled={loading || doctorsLoading || analyticsLoading}
-                className="flex items-center gap-2 rounded-xl border border-[#DCE8EE] bg-white px-3 py-2.5 text-xs font-semibold text-[#334E68] shadow-sm transition hover:border-[#0F766E] hover:bg-[#F0FAF8] hover:text-[#0F766E] disabled:cursor-not-allowed disabled:opacity-50 sm:px-4 sm:text-sm"
+                className="flex items-center gap-2 rounded-xl border border-[#CFE3F1] bg-white px-3 py-2.5 text-xs font-semibold text-[#334E68] shadow-sm transition hover:border-[#0369A1] hover:bg-[#F0FAF8] hover:text-[#0369A1] disabled:cursor-not-allowed disabled:opacity-50 sm:px-4 sm:text-sm"
               >
                 <span className="text-base">↻</span>
                 <span className="hidden sm:inline">
@@ -877,14 +877,14 @@ export default function AdminDashboard() {
                 </span>
               </button>
 
-              <div className="hidden h-9 w-px bg-[#DCE8EE] sm:block" />
+              <div className="hidden h-9 w-px bg-[#CFE3F1] sm:block" />
 
               <div className="hidden items-center gap-3 sm:flex">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E7F7F4] text-xs font-bold text-[#0F766E]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E7F7F4] text-xs font-bold text-[#0369A1]">
                   {dashboard ? adminInitials : "AD"}
                 </div>
                 <div className="max-w-[160px]">
-                  <p className="truncate text-sm font-semibold text-[#102A43]">
+                  <p className="truncate text-sm font-semibold text-[#0C3B5A]">
                     {adminName}
                   </p>
                   <p className="mt-0.5 text-[11px] text-[#8296A8]">
@@ -896,7 +896,7 @@ export default function AdminDashboard() {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="rounded-xl border border-[#DCE8EE] bg-white px-3 py-2.5 text-sm font-semibold text-[#334E68] lg:hidden"
+                className="rounded-xl border border-[#CFE3F1] bg-white px-3 py-2.5 text-sm font-semibold text-[#334E68] lg:hidden"
                 aria-expanded={mobileMenuOpen}
                 aria-label="Toggle navigation"
               >
@@ -906,9 +906,9 @@ export default function AdminDashboard() {
           </div>
 
           {mobileMenuOpen && (
-            <div className="border-t border-[#DCE8EE] bg-white px-5 py-4 shadow-lg lg:hidden">
-              <div className="mb-3 flex items-center gap-3 rounded-xl bg-[#F3F8FB] p-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0F766E] text-xs font-bold text-white">
+            <div className="border-t border-[#CFE3F1] bg-white px-5 py-4 shadow-lg lg:hidden">
+              <div className="mb-3 flex items-center gap-3 rounded-xl bg-[#EEF6FC] p-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0369A1] text-xs font-bold text-white">
                   {dashboard ? adminInitials : "AD"}
                 </div>
                 <div className="min-w-0">
@@ -930,7 +930,7 @@ export default function AdminDashboard() {
                   key={id}
                   type="button"
                   onClick={() => scrollToSection(id)}
-                  className="block w-full rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#102A43] hover:bg-[#F3F8FB]"
+                  className="block w-full rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#0C3B5A] hover:bg-[#EEF6FC]"
                 >
                   {label}
                 </button>
@@ -950,13 +950,13 @@ export default function AdminDashboard() {
         <main className="mx-auto max-w-[1600px] px-5 py-7 sm:px-8 sm:py-9 lg:px-10">
           {/* Welcome section */}
           <section id="overview" className="mb-8 scroll-mt-28">
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#082F49] via-[#0B4960] to-[#0F766E] p-6 text-white shadow-lg shadow-[#082F49]/10 sm:p-8">
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#082F49] via-[#0B4960] to-[#0369A1] p-6 text-white shadow-lg shadow-[#082F49]/10 sm:p-8">
               <div className="pointer-events-none absolute -right-12 -top-24 h-64 w-64 rounded-full border-[35px] border-white/[0.05]" />
-              <div className="pointer-events-none absolute -bottom-24 right-40 h-48 w-48 rounded-full bg-[#2DD4BF]/10 blur-2xl" />
+              <div className="pointer-events-none absolute -bottom-24 right-40 h-48 w-48 rounded-full bg-[#38BDF8]/10 blur-2xl" />
 
               <div className="relative z-10 max-w-2xl">
                 <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5">
-                  <span className="h-2 w-2 rounded-full bg-[#2DD4BF]" />
+                  <span className="h-2 w-2 rounded-full bg-[#38BDF8]" />
                   <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#B8F7EE]">
                     System administration
                   </span>
@@ -972,7 +972,7 @@ export default function AdminDashboard() {
                   <button
                     type="button"
                     onClick={() => scrollToSection("doctor-management")}
-                    className="rounded-xl bg-[#2DD4BF] px-5 py-3 text-sm font-bold text-[#082F49] shadow-lg shadow-black/10 transition hover:bg-[#5EEAD4]"
+                    className="rounded-xl bg-[#38BDF8] px-5 py-3 text-sm font-bold text-[#082F49] shadow-lg shadow-black/10 transition hover:bg-[#5EEAD4]"
                   >
                     + Add a Doctor
                   </button>
@@ -1010,10 +1010,10 @@ export default function AdminDashboard() {
           {/* Account statistics */}
           <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#0F766E]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#0369A1]">
                 Platform overview
               </p>
-              <h2 className="mt-1 text-xl font-bold text-[#102A43]">
+              <h2 className="mt-1 text-xl font-bold text-[#0C3B5A]">
                 Account Statistics
               </h2>
             </div>
@@ -1026,7 +1026,7 @@ export default function AdminDashboard() {
             <div
               className={`${cardClass} mb-8 flex flex-col items-center justify-center p-12`}
             >
-              <div className="h-9 w-9 animate-spin rounded-full border-[3px] border-[#DCE8EE] border-t-[#0F766E]" />
+              <div className="h-9 w-9 animate-spin rounded-full border-[3px] border-[#CFE3F1] border-t-[#0369A1]" />
               <p className="mt-4 text-sm font-medium text-[#64748B]">
                 Loading administration dashboard...
               </p>
@@ -1048,7 +1048,7 @@ export default function AdminDashboard() {
                       {stat.icon}
                     </div>
                   </div>
-                  <p className="mt-5 text-3xl font-bold tracking-tight text-[#102A43]">
+                  <p className="mt-5 text-3xl font-bold tracking-tight text-[#0C3B5A]">
                     {stat.value.toLocaleString()}
                   </p>
                   <p className="mt-2 text-xs text-[#8296A8]">{stat.note}</p>
@@ -1062,14 +1062,14 @@ export default function AdminDashboard() {
             id="governance-analytics"
             className={`${cardClass} mb-8 scroll-mt-28 overflow-hidden`}
           >
-            <div className="border-b border-[#E7EEF2] px-5 py-5 sm:px-7">
+            <div className="border-b border-[#E1EDF6] px-5 py-5 sm:px-7">
               <div className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-[#0F766E]" />
-                <p className="text-[10px] font-bold uppercase tracking-[0.17em] text-[#0F766E]">
+                <span className="h-2 w-2 rounded-full bg-[#0369A1]" />
+                <p className="text-[10px] font-bold uppercase tracking-[0.17em] text-[#0369A1]">
                   Governance and monitoring
                 </p>
               </div>
-              <h2 className="mt-2 text-lg font-bold text-[#102A43]">
+              <h2 className="mt-2 text-lg font-bold text-[#0C3B5A]">
                 Intake Analytics
               </h2>
               <p className="mt-1 text-sm text-[#8296A8]">
@@ -1095,7 +1095,7 @@ export default function AdminDashboard() {
 
             {analyticsLoading && !analytics ? (
               <div className="flex flex-col items-center justify-center p-12">
-                <div className="h-8 w-8 animate-spin rounded-full border-[3px] border-[#DCE8EE] border-t-[#0F766E]" />
+                <div className="h-8 w-8 animate-spin rounded-full border-[3px] border-[#CFE3F1] border-t-[#0369A1]" />
                 <p className="mt-3 text-sm text-[#64748B]">
                   Loading intake analytics...
                 </p>
@@ -1103,17 +1103,17 @@ export default function AdminDashboard() {
             ) : analytics ? (
               <div className="grid gap-6 p-5 lg:grid-cols-2 sm:p-7">
                 {/* Summary review status */}
-                <div className="rounded-2xl border border-[#E7EEF2] p-5">
+                <div className="rounded-2xl border border-[#E1EDF6] p-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <h3 className="text-sm font-bold text-[#102A43]">
+                      <h3 className="text-sm font-bold text-[#0C3B5A]">
                         Summary Review Status
                       </h3>
                       <p className="mt-1 text-xs text-[#8296A8]">
                         {analytics.total_summaries.toLocaleString()} summaries
                       </p>
                     </div>
-                    <span className="rounded-full bg-[#F3F8FB] px-3 py-1 text-xs font-semibold text-[#64748B]">
+                    <span className="rounded-full bg-[#EEF6FC] px-3 py-1 text-xs font-semibold text-[#64748B]">
                       By status
                     </span>
                   </div>
@@ -1131,7 +1131,7 @@ export default function AdminDashboard() {
                           <span className="font-semibold text-[#334E68]">
                             {item.label}
                           </span>
-                          <span className="font-bold tabular-nums text-[#102A43]">
+                          <span className="font-bold tabular-nums text-[#0C3B5A]">
                             {item.value.toLocaleString()}
                           </span>
                         </div>
@@ -1154,17 +1154,17 @@ export default function AdminDashboard() {
                 </div>
 
                 {/* Recent activity */}
-                <div className="rounded-2xl border border-[#E7EEF2] p-5">
+                <div className="rounded-2xl border border-[#E1EDF6] p-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <h3 className="text-sm font-bold text-[#102A43]">
+                      <h3 className="text-sm font-bold text-[#0C3B5A]">
                         Recent Intake Activity
                       </h3>
                       <p className="mt-1 text-xs text-[#8296A8]">
                         Sessions per day · last 7 days
                       </p>
                     </div>
-                    <span className="rounded-full bg-[#E7F7F4] px-3 py-1 text-xs font-semibold text-[#0F766E]">
+                    <span className="rounded-full bg-[#E7F7F4] px-3 py-1 text-xs font-semibold text-[#0369A1]">
                       {totalRecentSessions.toLocaleString()} sessions
                     </span>
                   </div>
@@ -1191,8 +1191,8 @@ export default function AdminDashboard() {
                             <div
                               className={`w-full max-w-10 rounded-t-lg ${
                                 day.sessions > 0
-                                  ? "bg-[#0F766E]"
-                                  : "bg-[#DCE8EE]"
+                                  ? "bg-[#0369A1]"
+                                  : "bg-[#CFE3F1]"
                               }`}
                               style={{ height: `${barHeight}px` }}
                               title={`${day.date}: ${day.sessions} sessions`}
@@ -1215,7 +1215,7 @@ export default function AdminDashboard() {
                   <p className="text-xs font-semibold text-[#3563A8]">
                     Total Intake Sessions
                   </p>
-                  <p className="mt-2 text-3xl font-bold tracking-tight text-[#102A43]">
+                  <p className="mt-2 text-3xl font-bold tracking-tight text-[#0C3B5A]">
                     {analytics.total_sessions.toLocaleString()}
                   </p>
                   <p className="mt-1 text-xs text-[#64748B]">
@@ -1235,22 +1235,22 @@ export default function AdminDashboard() {
             id="doctor-management"
             className={`${cardClass} mb-8 scroll-mt-28 overflow-hidden`}
           >
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E7EEF2] px-5 py-5 sm:px-7">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E1EDF6] px-5 py-5 sm:px-7">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-[#0F766E]" />
-                  <p className="text-[10px] font-bold uppercase tracking-[0.17em] text-[#0F766E]">
+                  <span className="h-2 w-2 rounded-full bg-[#0369A1]" />
+                  <p className="text-[10px] font-bold uppercase tracking-[0.17em] text-[#0369A1]">
                     Healthcare team
                   </p>
                 </div>
-                <h2 className="mt-2 text-lg font-bold text-[#102A43]">
+                <h2 className="mt-2 text-lg font-bold text-[#0C3B5A]">
                   Add a Doctor
                 </h2>
                 <p className="mt-1 text-sm text-[#8296A8]">
                   Create a new doctor account and assign a medical specialty.
                 </p>
               </div>
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E7F7F4] text-xl font-bold text-[#0F766E]">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E7F7F4] text-xl font-bold text-[#0369A1]">
                 +
               </div>
             </div>
@@ -1366,11 +1366,11 @@ export default function AdminDashboard() {
                 </div>
               )}
 
-              <div className="flex flex-wrap items-center gap-3 border-t border-[#E7EEF2] pt-5 sm:col-span-2">
+              <div className="flex flex-wrap items-center gap-3 border-t border-[#E1EDF6] pt-5 sm:col-span-2">
                 <button
                   type="submit"
                   disabled={addingDoctor}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F766E] px-6 py-3 text-sm font-bold text-white shadow-md shadow-teal-900/10 transition hover:bg-[#0B625B] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0369A1] px-6 py-3 text-sm font-bold text-white shadow-md shadow-sky-900/10 transition hover:bg-[#0B625B] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {addingDoctor ? (
                     <>
@@ -1396,7 +1396,7 @@ export default function AdminDashboard() {
             id="registered-doctors"
             className={`${cardClass} mb-8 scroll-mt-28 overflow-hidden`}
           >
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E7EEF2] px-5 py-5 sm:px-7">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E1EDF6] px-5 py-5 sm:px-7">
               <div>
                 <div className="flex items-center gap-2">
                   <span className="h-2 w-2 rounded-full bg-[#3563A8]" />
@@ -1404,7 +1404,7 @@ export default function AdminDashboard() {
                     Account directory
                   </p>
                 </div>
-                <h2 className="mt-2 text-lg font-bold text-[#102A43]">
+                <h2 className="mt-2 text-lg font-bold text-[#0C3B5A]">
                   Registered Doctors
                 </h2>
                 <p className="mt-1 text-sm text-[#8296A8]">
@@ -1415,7 +1415,7 @@ export default function AdminDashboard() {
                 type="button"
                 onClick={() => void fetchDoctors()}
                 disabled={doctorsLoading}
-                className="inline-flex items-center gap-2 rounded-xl border border-[#DCE8EE] bg-white px-4 py-2.5 text-sm font-semibold text-[#334E68] transition hover:border-[#0F766E] hover:bg-[#F0FAF8] hover:text-[#0F766E] disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#CFE3F1] bg-white px-4 py-2.5 text-sm font-semibold text-[#334E68] transition hover:border-[#0369A1] hover:bg-[#F0FAF8] hover:text-[#0369A1] disabled:opacity-50"
               >
                 <span className="text-base">↻</span>
                 {doctorsLoading ? "Loading..." : "Refresh List"}
@@ -1449,11 +1449,11 @@ export default function AdminDashboard() {
                     >
                       <td className="px-5 py-4 sm:px-7">
                         <div className="flex items-center gap-3">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E7F7F4] text-xs font-bold text-[#0F766E]">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E7F7F4] text-xs font-bold text-[#0369A1]">
                             {getInitials(doctor.full_name)}
                           </div>
                           <div>
-                            <p className="font-semibold text-[#102A43]">
+                            <p className="font-semibold text-[#0C3B5A]">
                               {doctor.full_name}
                             </p>
                             <p className="mt-0.5 text-[11px] text-[#8296A8]">
@@ -1466,12 +1466,12 @@ export default function AdminDashboard() {
                         {doctor.email}
                       </td>
                       <td className="px-5 py-4">
-                        <span className="inline-flex rounded-full border border-[#BCE8DE] bg-[#EAF8F4] px-3 py-1.5 text-xs font-semibold text-[#0F766E]">
+                        <span className="inline-flex rounded-full border border-[#BCE8DE] bg-[#EAF8F4] px-3 py-1.5 text-xs font-semibold text-[#0369A1]">
                           {doctor.specialty || "Not assigned"}
                         </span>
                       </td>
                       <td className="px-5 py-4">
-                        <span className="rounded-lg bg-[#F3F8FB] px-2.5 py-1.5 text-xs font-semibold text-[#64748B]">
+                        <span className="rounded-lg bg-[#EEF6FC] px-2.5 py-1.5 text-xs font-semibold text-[#64748B]">
                           #{doctor.id}
                         </span>
                       </td>
@@ -1481,7 +1481,7 @@ export default function AdminDashboard() {
                   {doctorsLoading && doctors.length === 0 && (
                     <tr>
                       <td colSpan={4} className="px-5 py-12 text-center">
-                        <div className="mx-auto h-7 w-7 animate-spin rounded-full border-2 border-[#DCE8EE] border-t-[#0F766E]" />
+                        <div className="mx-auto h-7 w-7 animate-spin rounded-full border-2 border-[#CFE3F1] border-t-[#0369A1]" />
                         <p className="mt-3 text-sm text-[#8296A8]">
                           Loading registered doctors...
                         </p>
@@ -1492,7 +1492,7 @@ export default function AdminDashboard() {
                   {!doctorsLoading && doctors.length === 0 && (
                     <tr>
                       <td colSpan={4} className="px-5 py-14 text-center">
-                        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F3F8FB] text-xl text-[#8296A8]">
+                        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF6FC] text-xl text-[#8296A8]">
                           +
                         </div>
                         <p className="mt-3 text-sm font-semibold text-[#334E68]">
@@ -1508,7 +1508,7 @@ export default function AdminDashboard() {
               </table>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E7EEF2] bg-[#FAFCFD] px-5 py-4 sm:px-7">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E1EDF6] bg-[#FAFCFD] px-5 py-4 sm:px-7">
               <p className="text-xs text-[#8296A8]">
                 Showing {doctors.length} registered doctor(s)
               </p>
@@ -1523,14 +1523,14 @@ export default function AdminDashboard() {
             id="account-information"
             className={`${cardClass} mb-8 scroll-mt-28 overflow-hidden`}
           >
-            <div className="border-b border-[#E7EEF2] px-5 py-5 sm:px-7">
+            <div className="border-b border-[#E1EDF6] px-5 py-5 sm:px-7">
               <div className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-[#0F766E]" />
-                <p className="text-[10px] font-bold uppercase tracking-[0.17em] text-[#0F766E]">
+                <span className="h-2 w-2 rounded-full bg-[#0369A1]" />
+                <p className="text-[10px] font-bold uppercase tracking-[0.17em] text-[#0369A1]">
                   Administrator account
                 </p>
               </div>
-              <h2 className="mt-2 text-lg font-bold text-[#102A43]">
+              <h2 className="mt-2 text-lg font-bold text-[#0C3B5A]">
                 Account Information
               </h2>
               <p className="mt-1 text-sm text-[#8296A8]">
@@ -1539,36 +1539,36 @@ export default function AdminDashboard() {
             </div>
 
             <div className="grid gap-4 p-5 sm:grid-cols-2 sm:p-7 lg:grid-cols-4">
-              <div className="rounded-2xl border border-[#E7EEF2] bg-[#F7FAFC] p-5">
+              <div className="rounded-2xl border border-[#E1EDF6] bg-[#F7FAFC] p-5">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-[#8296A8]">
                   Full Name
                 </p>
-                <p className="mt-3 break-words text-sm font-bold text-[#102A43]">
+                <p className="mt-3 break-words text-sm font-bold text-[#0C3B5A]">
                   {dashboard?.admin.name || "Not available"}
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#E7EEF2] bg-[#F7FAFC] p-5">
+              <div className="rounded-2xl border border-[#E1EDF6] bg-[#F7FAFC] p-5">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-[#8296A8]">
                   Email Address
                 </p>
-                <p className="mt-3 break-all text-sm font-bold text-[#102A43]">
+                <p className="mt-3 break-all text-sm font-bold text-[#0C3B5A]">
                   {dashboard?.admin.email || "Not available"}
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#E7EEF2] bg-[#F7FAFC] p-5">
+              <div className="rounded-2xl border border-[#E1EDF6] bg-[#F7FAFC] p-5">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-[#8296A8]">
                   Administrator ID
                 </p>
-                <p className="mt-3 text-sm font-bold text-[#102A43]">
+                <p className="mt-3 text-sm font-bold text-[#0C3B5A]">
                   {dashboard?.admin.id ?? "—"}
                 </p>
               </div>
               <div className="rounded-2xl border border-[#BCE8DE] bg-[#EAF8F4] p-5">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-[#0F766E]">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#0369A1]">
                   Access Role
                 </p>
-                <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-bold capitalize text-[#0F766E]">
-                  <span className="h-2 w-2 rounded-full bg-[#0F766E]" />
+                <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-bold capitalize text-[#0369A1]">
+                  <span className="h-2 w-2 rounded-full bg-[#0369A1]" />
                   {dashboard?.admin.role || "admin"}
                 </div>
               </div>
@@ -1577,14 +1577,14 @@ export default function AdminDashboard() {
 
           {/* System overview */}
           <section className={`${cardClass} mb-8 overflow-hidden`}>
-            <div className="border-b border-[#E7EEF2] px-5 py-5 sm:px-7">
+            <div className="border-b border-[#E1EDF6] px-5 py-5 sm:px-7">
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-[#3563A8]" />
                 <p className="text-[10px] font-bold uppercase tracking-[0.17em] text-[#3563A8]">
                   Platform overview
                 </p>
               </div>
-              <h2 className="mt-2 text-lg font-bold text-[#102A43]">
+              <h2 className="mt-2 text-lg font-bold text-[#0C3B5A]">
                 ClinicBot Administration
               </h2>
               <p className="mt-1 text-sm text-[#8296A8]">
@@ -1594,10 +1594,10 @@ export default function AdminDashboard() {
 
             <div className="grid gap-4 p-5 md:grid-cols-3 sm:p-7">
               <div className="rounded-2xl border border-[#CBEAE4] bg-gradient-to-br from-[#F0FAF8] to-white p-5">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D8F2EB] text-sm font-extrabold text-[#0F766E]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D8F2EB] text-sm font-extrabold text-[#0369A1]">
                   P
                 </div>
-                <p className="mt-4 text-sm font-bold text-[#0F766E]">
+                <p className="mt-4 text-sm font-bold text-[#0369A1]">
                   Patient Access
                 </p>
                 <p className="mt-2 text-xs leading-6 text-[#64748B]">
@@ -1636,9 +1636,9 @@ export default function AdminDashboard() {
 
           <AuditLogCard />
 
-          <footer className="border-t border-[#DCE8EE] py-6 text-center">
+          <footer className="border-t border-[#CFE3F1] py-6 text-center">
             <p className="text-xs font-semibold text-[#64748B]">
-              ClinicBot <span className="mx-1 text-[#0F766E]">·</span>
+              ClinicBot <span className="mx-1 text-[#0369A1]">·</span>
               Administration Portal
             </p>
             <p className="mt-1.5 text-[11px] text-[#94A3B8]">

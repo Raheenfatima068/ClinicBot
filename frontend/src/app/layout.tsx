@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import {
-  Plus_Jakarta_Sans,
+  Nunito_Sans,
   Geist_Mono,
   Noto_Naskh_Arabic,
-  Poppins,
+  Fraunces,
 } from "next/font/google";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
+const jakarta = Nunito_Sans({
   variable: "--font-jakarta",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const poppins = Poppins({
+const poppins = Fraunces({
   variable: "--font-heading",
   subsets: ["latin"],
   weight: ["500", "600", "700", "800"],

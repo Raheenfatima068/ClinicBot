@@ -291,7 +291,7 @@ export default function PrescriptionForm({
     padding: 16,
     marginTop: 16,
     background: "#fff",
-    color: "#0f172a",
+    color: "#0C3B5A",
   };
   const input: CSSProperties = {
     padding: "6px 8px",
@@ -300,7 +300,7 @@ export default function PrescriptionForm({
     fontSize: 14,
     minWidth: 0,
     background: "#fff",
-    color: "#0f172a",
+    color: "#0C3B5A",
   };
   const button: CSSProperties = {
     padding: "8px 14px",
@@ -442,7 +442,7 @@ export default function PrescriptionForm({
                           ...button,
                           padding: "4px 10px",
                           fontSize: 12,
-                          background: "#0f766e",
+                          background: "#0369A1",
                           color: "#fff",
                           marginLeft: "auto",
                         }}
@@ -590,7 +590,7 @@ export default function PrescriptionForm({
           type="button"
           onClick={handleCheck}
           disabled={busy}
-          style={{ ...button, background: "#0f766e", color: "#fff" }}
+          style={{ ...button, background: "#0369A1", color: "#fff" }}
         >
           {busy ? "Working..." : "Check safety"}
         </button>

@@ -59,7 +59,7 @@ export default function ForgotPasswordPage() {
     <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-10">
       <section className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-lg sm:p-8">
         <div className="mb-7 text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-100 text-2xl font-bold text-teal-700">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-100 text-2xl font-bold text-sky-700">
             C
           </div>
 
@@ -76,7 +76,7 @@ export default function ForgotPasswordPage() {
         {message && (
           <div
             role="status"
-            className="mb-5 rounded-lg border border-teal-200 bg-teal-50 p-4 text-sm leading-6 text-teal-800"
+            className="mb-5 rounded-lg border border-sky-200 bg-sky-50 p-4 text-sm leading-6 text-sky-800"
           >
             {message}
           </div>
@@ -110,14 +110,14 @@ export default function ForgotPasswordPage() {
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder="you@example.com"
-              className="w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+              className="w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-sky-600 focus:ring-2 focus:ring-sky-100"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-teal-700 px-4 py-3 font-semibold text-white transition hover:bg-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-lg bg-sky-700 px-4 py-3 font-semibold text-white transition hover:bg-sky-800 focus:outline-none focus:ring-2 focus:ring-sky-600 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? "Processing..." : "Request Password Reset"}
           </button>
@@ -126,7 +126,7 @@ export default function ForgotPasswordPage() {
         <div className="mt-6 text-center">
           <Link
             href="/patient/login"
-            className="text-sm font-medium text-teal-700 hover:text-teal-900 hover:underline"
+            className="text-sm font-medium text-sky-700 hover:text-sky-900 hover:underline"
           >
             ← Back to Patient Login
           </Link>

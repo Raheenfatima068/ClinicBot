@@ -72,7 +72,7 @@ export default function PatientPrescriptionsPage() {
         background: "#f1f5f9",
         padding: 16,
         fontFamily: "inherit",
-        color: "#0f172a",
+        color: "#0C3B5A",
       }}
     >
       <style>{`
@@ -89,7 +89,7 @@ export default function PatientPrescriptionsPage() {
           style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}
         >
           <h1 style={{ fontSize: 22, margin: 0 }}>My prescriptions</h1>
-          <a href="/patient" style={{ fontSize: 14, color: "#0f766e" }}>
+          <a href="/patient" style={{ fontSize: 14, color: "#0369A1" }}>
             Back
           </a>
         </div>
@@ -192,7 +192,7 @@ export default function PatientPrescriptionsPage() {
                 padding: "8px 14px",
                 borderRadius: 8,
                 border: "none",
-                background: "#0f766e",
+                background: "#0369A1",
                 color: "#fff",
                 fontWeight: 600,
                 cursor: "pointer",

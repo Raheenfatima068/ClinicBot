@@ -807,8 +807,8 @@ export default function DoctorDashboard() {
       value: statistics?.total_sessions ?? dashboard?.total_sessions ?? 0,
       description: "Patient intake sessions",
       icon: "▣",
-      iconStyle: "bg-cyan-50 text-cyan-700",
-      accent: "bg-cyan-500",
+      iconStyle: "bg-sky-50 text-sky-700",
+      accent: "bg-sky-500",
     },
     {
       label: "Pending Reviews",
@@ -838,17 +838,17 @@ export default function DoctorDashboard() {
 
   // THEME CLASSES
 
-  const pageBg = darkMode ? "bg-[#0B1729]" : "bg-[#F1F8FC]";
+  const pageBg = darkMode ? "bg-[#0B1729]" : "bg-[#E8F6FD]";
   const surface = darkMode
     ? "border-slate-700/80 bg-[#13243A]"
-    : "border-[#E1EDF3] bg-white";
-  const mutedSurface = darkMode ? "bg-[#1A3048]" : "bg-[#F3F8FB]";
-  const headingText = darkMode ? "text-white" : "text-[#102A43]";
+    : "border-[#D6E8F4] bg-white";
+  const mutedSurface = darkMode ? "bg-[#1A3048]" : "bg-[#EEF6FC]";
+  const headingText = darkMode ? "text-white" : "text-[#0C3B5A]";
   const bodyText = darkMode ? "text-slate-200" : "text-[#29465D]";
   const mutedText = darkMode ? "text-slate-400" : "text-[#71869A]";
   const inputStyle = darkMode
     ? "border-slate-700 bg-[#0E1C30] text-white placeholder:text-slate-500"
-    : "border-[#DCE8EF] bg-[#F7FAFC] text-[#102A43] placeholder:text-[#94A8B8]";
+    : "border-[#DCE8EF] bg-[#F7FAFC] text-[#0C3B5A] placeholder:text-[#94A8B8]";
 
   const divider = darkMode ? "border-slate-700" : "border-[#E5EDF2]";
 
@@ -901,7 +901,7 @@ export default function DoctorDashboard() {
 
       {/* SIDEBAR */}
 
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[300px] flex-col border-r border-[#183B59] bg-[#0B2545] lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[300px] flex-col border-r border-[#183B59] bg-[#0C3B5A] lg:flex">
         <div className="flex h-[88px] items-center border-b border-white/10 px-6">
           <Logo size={46} light subtitle="CLINICAL INTAKE AGENT" />
         </div>
@@ -1009,7 +1009,7 @@ export default function DoctorDashboard() {
               </p>
               <h2 className={`mt-1 text-[21px] font-bold tracking-tight sm:text-[25px] ${headingText}`}>
                 Good to see you,{" "}
-                <span className="text-[#078A98]">
+                <span className="text-[#0369A1]">
                   {dashboard?.doctor.name || "Doctor"}
                 </span>
               </h2>
@@ -1032,7 +1032,7 @@ export default function DoctorDashboard() {
               <button
                 type="button"
                 onClick={() => fetchDashboard(search, reviewStatus)}
-                className={`hidden items-center gap-2 rounded-xl border px-4 py-2.5 text-[13px] font-semibold transition hover:border-[#0B9BA5] hover:text-[#078A98] sm:flex ${surface} ${bodyText}`}
+                className={`hidden items-center gap-2 rounded-xl border px-4 py-2.5 text-[13px] font-semibold transition hover:border-[#0284C7] hover:text-[#0369A1] sm:flex ${surface} ${bodyText}`}
               >
                 <span className="text-base">↻</span>
                 Refresh
@@ -1041,7 +1041,7 @@ export default function DoctorDashboard() {
               <div className={`hidden h-9 w-px sm:block ${darkMode ? "bg-slate-700" : "bg-[#E2EBF0]"}`} />
 
               <div className="hidden items-center gap-3 sm:flex">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#0B2545] to-[#087E8B] text-xs font-bold text-white ring-4 ring-[#DDF5F4]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#0C3B5A] to-[#0369A1] text-xs font-bold text-white ring-4 ring-[#DDF5F4]">
                   {dashboard ? getInitials(dashboard.doctor.name) : "DR"}
                 </div>
                 <div>
@@ -1069,8 +1069,8 @@ export default function DoctorDashboard() {
                   onClick={() => changeNavigationStatus(item.value)}
                   className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-[13px] font-semibold transition ${
                     reviewStatus === item.value
-                      ? "bg-[#E6F7F7] text-[#087E8B]"
-                      : `${bodyText} hover:bg-[#EFF8FA] hover:text-[#087E8B]`
+                      ? "bg-[#E6F7F7] text-[#0369A1]"
+                      : `${bodyText} hover:bg-[#EFF8FA] hover:text-[#0369A1]`
                   }`}
                 >
                   <span className="text-lg">{item.icon}</span>
@@ -1130,7 +1130,7 @@ export default function DoctorDashboard() {
           <section className="mb-7">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
-                <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#BDE8E7] bg-[#E5F8F7] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#087E8B]">
+                <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#BDE8E7] bg-[#DCEFFA] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#0369A1]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#0CA6A8]" />
                   Clinical workspace
                 </div>
@@ -1219,7 +1219,7 @@ export default function DoctorDashboard() {
                     Most reported patient complaints
                   </p>
                 </div>
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E5F8F7] text-lg text-[#087E8B]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#DCEFFA] text-lg text-[#0369A1]">
                   ✚
                 </div>
               </div>
@@ -1231,7 +1231,7 @@ export default function DoctorDashboard() {
                       key={complaint}
                       className="flex items-center gap-4"
                     >
-                      <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[11px] font-bold ${darkMode ? "bg-[#1D4055] text-[#83DCD9]" : "bg-[#EAF7F8] text-[#087E8B]"}`}>
+                      <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[11px] font-bold ${darkMode ? "bg-[#1D4055] text-[#83DCD9]" : "bg-[#EAF7F8] text-[#0369A1]"}`}>
                         0{index + 1}
                       </div>
                       <div className="min-w-0 flex-1">
@@ -1245,7 +1245,7 @@ export default function DoctorDashboard() {
                         </div>
                         <div className={`h-[7px] overflow-hidden rounded-full ${darkMode ? "bg-slate-700" : "bg-[#EAF1F5]"}`}>
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-[#087E8B] to-[#36C7C3]"
+                            className="h-full rounded-full bg-gradient-to-r from-[#0369A1] to-[#36C7C3]"
                             style={{
                               width: `${(count / maxComplaintCount) * 100}%`,
                             }}
@@ -1296,7 +1296,7 @@ export default function DoctorDashboard() {
                         }`}
                       >
                         <div className="flex min-w-0 items-center gap-3">
-                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#DDF7F5] to-[#BCEAE8] text-[11px] font-bold text-[#087E8B]">
+                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#DDF7F5] to-[#BCEAE8] text-[11px] font-bold text-[#0369A1]">
                             {getInitials(session.patient.full_name)}
                           </div>
                           <div className="min-w-0">
@@ -1386,7 +1386,7 @@ export default function DoctorDashboard() {
                 </div>
 
                 <div className="flex-1">
-                  <span className="inline-flex rounded-full border border-[#BDE8E7] bg-[#E5F8F7] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#087E8B]">
+                  <span className="inline-flex rounded-full border border-[#BDE8E7] bg-[#DCEFFA] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#0369A1]">
                     QR code generated
                   </span>
 
@@ -1411,7 +1411,7 @@ export default function DoctorDashboard() {
                     <a
                       href={qrData.qr_code}
                       download={`clinicbot-intake-session-${qrData.session_id}.png`}
-                      className="rounded-xl bg-[#087E8B] px-5 py-3 text-[12px] font-bold text-white shadow-md shadow-[#087E8B]/15 transition hover:bg-[#066B78]"
+                      className="rounded-xl bg-[#0369A1] px-5 py-3 text-[12px] font-bold text-white shadow-md shadow-[#0369A1]/15 transition hover:bg-[#075985]"
                     >
                       ↓ Download QR Code
                     </a>
@@ -1439,7 +1439,7 @@ export default function DoctorDashboard() {
                     <h2 className={`text-[17px] font-bold ${headingText}`}>
                       Patient Intake Sessions
                     </h2>
-                    <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${darkMode ? "bg-[#164252] text-[#8DE2DF]" : "bg-[#E3F7F6] text-[#087E8B]"}`}>
+                    <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${darkMode ? "bg-[#164252] text-[#8DE2DF]" : "bg-[#E3F7F6] text-[#0369A1]"}`}>
                       {dashboard?.total_sessions ?? sessions.length} records
                     </span>
                   </div>
@@ -1462,7 +1462,7 @@ export default function DoctorDashboard() {
                       value={search}
                       onChange={(event) => setSearch(event.target.value)}
                       placeholder="Search patient name or email..."
-                      className={`block w-full rounded-xl border py-3 pl-10 pr-4 text-[12px] outline-none transition focus:border-[#0B9BA5] focus:ring-4 focus:ring-[#0B9BA5]/10 ${inputStyle}`}
+                      className={`block w-full rounded-xl border py-3 pl-10 pr-4 text-[12px] outline-none transition focus:border-[#0284C7] focus:ring-4 focus:ring-[#0284C7]/10 ${inputStyle}`}
                     />
                     <button type="submit" className="sr-only">
                       Search
@@ -1472,7 +1472,7 @@ export default function DoctorDashboard() {
                   <select
                     value={reviewStatus}
                     onChange={handleStatusChange}
-                    className={`w-full rounded-xl border px-4 py-3 text-[12px] font-semibold outline-none transition focus:border-[#0B9BA5] sm:w-44 ${inputStyle}`}
+                    className={`w-full rounded-xl border px-4 py-3 text-[12px] font-semibold outline-none transition focus:border-[#0284C7] sm:w-44 ${inputStyle}`}
                     aria-label="Filter by review status"
                   >
                     <option value="">All statuses</option>
@@ -1487,7 +1487,7 @@ export default function DoctorDashboard() {
             {loading && (
               <div className="flex items-center justify-center px-6 py-20">
                 <div className="text-center">
-                  <div className="mx-auto h-10 w-10 animate-spin rounded-full border-[3px] border-[#D8E9EF] border-t-[#087E8B]" />
+                  <div className="mx-auto h-10 w-10 animate-spin rounded-full border-[3px] border-[#D8E9EF] border-t-[#0369A1]" />
                   <p className={`mt-4 text-[12px] font-medium ${mutedText}`}>
                     Loading patient sessions...
                   </p>
@@ -1497,7 +1497,7 @@ export default function DoctorDashboard() {
 
             {!loading && dashboard && sessions.length === 0 && (
               <div className="px-6 py-20 text-center">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E5F8F7] text-2xl text-[#087E8B]">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#DCEFFA] text-2xl text-[#0369A1]">
                   ⌕
                 </div>
                 <h3 className={`mt-4 text-[15px] font-bold ${headingText}`}>
@@ -1546,7 +1546,7 @@ export default function DoctorDashboard() {
                       >
                         <td className="px-6 py-5">
                           <div className="flex items-center gap-3">
-                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#DFF6F5] to-[#BCE9E7] text-[11px] font-bold text-[#087E8B]">
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#DFF6F5] to-[#BCE9E7] text-[11px] font-bold text-[#0369A1]">
                               {getInitials(session.patient.full_name)}
                             </div>
                             <div className="min-w-0">
@@ -1622,7 +1622,7 @@ export default function DoctorDashboard() {
                                 generatePatientQR(session.intake_session.session_id)
                               }
                               disabled={qrLoadingSessionId !== null}
-                              className="rounded-lg border border-[#B9E4E5] bg-[#EAF8F8] px-3 py-2 text-[10px] font-bold text-[#087E8B] transition hover:bg-[#D8F2F1] disabled:cursor-not-allowed disabled:opacity-50"
+                              className="rounded-lg border border-[#B9E4E5] bg-[#EAF8F8] px-3 py-2 text-[10px] font-bold text-[#0369A1] transition hover:bg-[#D8F2F1] disabled:cursor-not-allowed disabled:opacity-50"
                             >
                               {qrLoadingSessionId === session.intake_session.session_id
                                 ? "Generating..."
@@ -1635,7 +1635,7 @@ export default function DoctorDashboard() {
                               className={`rounded-lg border px-3 py-2 text-[10px] font-semibold transition ${
                                 darkMode
                                   ? "border-slate-600 bg-slate-800 text-slate-200 hover:border-[#3AB9BC]"
-                                  : "border-[#DFE9EF] bg-white text-[#547087] hover:border-[#8CCFD0] hover:bg-[#F0FAFA] hover:text-[#087E8B]"
+                                  : "border-[#DFE9EF] bg-white text-[#547087] hover:border-[#8CCFD0] hover:bg-[#F0FAFA] hover:text-[#0369A1]"
                               }`}
                             >
                               History
@@ -1663,7 +1663,7 @@ export default function DoctorDashboard() {
                             <button
                               type="button"
                               onClick={() => openSession(session)}
-                              className="rounded-lg bg-[#087E8B] px-4 py-2 text-[10px] font-bold text-white shadow-sm transition hover:bg-[#066B78] hover:shadow-md"
+                              className="rounded-lg bg-[#0369A1] px-4 py-2 text-[10px] font-bold text-white shadow-sm transition hover:bg-[#075985] hover:shadow-md"
                             >
                               Review
                             </button>
@@ -1704,7 +1704,7 @@ export default function DoctorDashboard() {
             <div className={`overflow-hidden rounded-3xl border shadow-2xl ${surface}`}>
               <div className={`flex items-center justify-between border-b px-5 py-5 sm:px-7 ${divider}`}>
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#0B9BA5]">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#0284C7]">
                     Patient records
                   </p>
                   <h2 className={`mt-1 text-[20px] font-bold ${headingText}`}>
@@ -1762,7 +1762,7 @@ export default function DoctorDashboard() {
                       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                         <div>
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="rounded-lg border border-[#BDE8E7] bg-[#E8F8F7] px-2.5 py-1.5 text-[10px] font-bold text-[#087E8B]">
+                            <span className="rounded-lg border border-[#BDE8E7] bg-[#E8F8F7] px-2.5 py-1.5 text-[10px] font-bold text-[#0369A1]">
                               Session #{session.intake_session.session_id}
                             </span>
                             {session.clinical_summary && (
@@ -1791,7 +1791,7 @@ export default function DoctorDashboard() {
                             closePatientHistory();
                             openSession(session);
                           }}
-                          className="rounded-xl bg-[#087E8B] px-4 py-2.5 text-[11px] font-bold text-white transition hover:bg-[#066B78]"
+                          className="rounded-xl bg-[#0369A1] px-4 py-2.5 text-[11px] font-bold text-white transition hover:bg-[#075985]"
                         >
                           Open Review →
                         </button>
@@ -1845,7 +1845,7 @@ export default function DoctorDashboard() {
               <div className={`border-b px-5 py-5 sm:px-7 ${divider}`}>
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex min-w-0 items-center gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#DFF7F5] to-[#B8E9E6] text-[13px] font-bold text-[#087E8B]">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#DFF7F5] to-[#B8E9E6] text-[13px] font-bold text-[#0369A1]">
                       {getInitials(selectedSession.patient.full_name)}
                     </div>
 
@@ -1903,7 +1903,7 @@ export default function DoctorDashboard() {
                       : "border-[#DDEBF1] bg-[#F3F9FB]"
                   }`}>
                     <div className="mb-4">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#0B9BA5]">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#0284C7]">
                         Patient overview
                       </p>
                       <h3 className={`mt-1 text-[15px] font-bold ${headingText}`}>
@@ -1959,7 +1959,7 @@ export default function DoctorDashboard() {
                         <h3 className={`text-[13px] font-bold ${headingText}`}>
                           Symptoms
                         </h3>
-                        <span className="rounded-lg bg-[#E5F8F7] px-2.5 py-1 text-[10px] font-bold text-[#087E8B]">
+                        <span className="rounded-lg bg-[#DCEFFA] px-2.5 py-1 text-[10px] font-bold text-[#0369A1]">
                           {selectedSession.symptoms?.length ?? 0}
                         </span>
                       </div>
@@ -2110,7 +2110,7 @@ export default function DoctorDashboard() {
                   <div>
                     <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                       <div>
-                        <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#0B9BA5]">
+                        <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#0284C7]">
                           AI-assisted documentation
                         </p>
                         <h3 className={`mt-1 text-[19px] font-bold ${headingText}`}>
@@ -2144,7 +2144,7 @@ export default function DoctorDashboard() {
                             {generationLabel}
                           </span>
                           {structuredData && (
-                            <span className="rounded-full border border-[#0B9BA5]/30 bg-[#0B9BA5]/10 px-2.5 py-1 text-[10px] font-semibold text-[#087E8B]">
+                            <span className="rounded-full border border-[#0284C7]/30 bg-[#0284C7]/10 px-2.5 py-1 text-[10px] font-semibold text-[#0369A1]">
                               Structured data available
                             </span>
                           )}
@@ -2290,7 +2290,7 @@ export default function DoctorDashboard() {
                               className={`rounded-2xl border p-5 ${surface}`}
                             >
                               <div className="mb-3 flex items-start gap-3">
-                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E5F8F7] text-[12px] font-bold text-[#087E8B]">
+                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#DCEFFA] text-[12px] font-bold text-[#0369A1]">
                                   {section.title.charAt(0).toUpperCase()}
                                 </div>
                                 <div>
@@ -2318,9 +2318,9 @@ export default function DoctorDashboard() {
                       <div className={`rounded-2xl border border-dashed p-10 text-center ${
                         darkMode
                           ? "border-slate-700 bg-[#172B42]"
-                          : "border-[#DCE8EE] bg-[#F7FAFC]"
+                          : "border-[#CFE3F1] bg-[#F7FAFC]"
                       }`}>
-                        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#E5F8F7] text-xl text-[#087E8B]">
+                        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#DCEFFA] text-xl text-[#0369A1]">
                           —
                         </div>
                         <p className={`mt-4 text-[13px] font-semibold ${headingText}`}>
@@ -2352,7 +2352,7 @@ export default function DoctorDashboard() {
                 }`}>
                   <div className="lg:sticky lg:top-24">
                     <div className="mb-5">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#0B9BA5]">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#0284C7]">
                         Doctor action
                       </p>
                       <h3 className={`mt-1 text-[20px] font-bold ${headingText}`}>
@@ -2379,7 +2379,7 @@ export default function DoctorDashboard() {
                             onChange={(event) =>
                               setReviewStatusValue(event.target.value)
                             }
-                            className={`mt-3 w-full rounded-xl border px-3.5 py-3 text-[12px] font-semibold capitalize outline-none transition focus:border-[#0B9BA5] ${inputStyle}`}
+                            className={`mt-3 w-full rounded-xl border px-3.5 py-3 text-[12px] font-semibold capitalize outline-none transition focus:border-[#0284C7] ${inputStyle}`}
                           >
                             <option value="pending">Pending</option>
                             <option value="reviewed">Reviewed</option>
@@ -2402,7 +2402,7 @@ export default function DoctorDashboard() {
                               }
                               rows={7}
                               placeholder="Add your clinical review notes..."
-                              className={`mt-3 w-full resize-none rounded-xl border px-4 py-3 text-[12px] leading-6 outline-none transition placeholder:text-slate-400 focus:border-[#0B9BA5] focus:ring-4 focus:ring-[#0B9BA5]/10 ${inputStyle}`}
+                              className={`mt-3 w-full resize-none rounded-xl border px-4 py-3 text-[12px] leading-6 outline-none transition placeholder:text-slate-400 focus:border-[#0284C7] focus:ring-4 focus:ring-[#0284C7]/10 ${inputStyle}`}
                             />
 
                             <p className={`mt-2 text-right text-[10px] ${mutedText}`}>
@@ -2427,7 +2427,7 @@ export default function DoctorDashboard() {
                             type="button"
                             onClick={saveReview}
                             disabled={savingReview}
-                            className="mt-5 w-full rounded-xl bg-gradient-to-r from-[#087E8B] to-[#0B9BA5] px-4 py-3.5 text-[12px] font-bold text-white shadow-lg shadow-[#087E8B]/20 transition hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60"
+                            className="mt-5 w-full rounded-xl bg-gradient-to-r from-[#0369A1] to-[#0284C7] px-4 py-3.5 text-[12px] font-bold text-white shadow-lg shadow-[#0369A1]/20 transition hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60"
                           >
                             {savingReview
                               ? "Saving review..."
@@ -2480,7 +2480,7 @@ export default function DoctorDashboard() {
                   className={`ml-auto rounded-xl border px-5 py-2.5 text-[11px] font-semibold transition ${
                     darkMode
                       ? "border-slate-600 text-slate-200 hover:bg-slate-800"
-                      : "border-[#DCE8EE] text-[#60798D] hover:bg-[#F2F7FA]"
+                      : "border-[#CFE3F1] text-[#60798D] hover:bg-[#F2F7FA]"
                   }`}
                 >
                   Close Review
