@@ -1538,7 +1538,7 @@ export default function DoctorDashboard() {
                     {sessions.map((session) => (
                       <tr
                         key={session.intake_session.session_id}
-                        className={`transition-colors ${session.red_flag_info?.has_red_flag ? (darkMode ? "bg-red-950/30" : "bg-red-50") : ""} ${
+                        className={`transition-colors ${session.red_flag_info?.has_red_flag ? (darkMode ? "bg-red-950/30 red-row" : "bg-red-50 red-row") : ""} ${
                           darkMode
                             ? "hover:bg-[#1A3048]"
                             : "hover:bg-[#F4FAFC]"
@@ -1550,7 +1550,7 @@ export default function DoctorDashboard() {
                               {getInitials(session.patient.full_name)}
                             </div>
                             <div className="min-w-0">
-                              <p className={`text-[12px] font-bold ${bodyText}`}>
+                              <p className={`text-[12px] font-bold ${bodyText} capitalize`}>
                                 {session.patient.full_name}
                               </p>
                               <p className={`mt-1 max-w-[220px] truncate text-[10px] ${mutedText}`}>
@@ -1560,14 +1560,14 @@ export default function DoctorDashboard() {
                           </div>
                         </td>
 
-                        <td className="max-w-[230px] px-6 py-5">
+                        <td className="max-w-[320px] px-6 py-5">
                           <p className={`truncate text-[12px] font-medium ${bodyText}`}>
                             {session.intake_session.chief_complaint || "Not provided"}
                           </p>
                           {session.red_flag_info?.has_red_flag && (
                             <span
                               title={session.red_flag_info.flags.join(", ")}
-                              className="mt-1.5 inline-block max-w-full truncate rounded-full border border-red-300 bg-red-100 px-2.5 py-1 text-[10px] font-bold text-red-700"
+                              className="mt-1.5 inline-block max-w-full whitespace-normal rounded-2xl border border-red-300 bg-red-100 px-3 py-1.5 text-[10px] font-bold leading-snug text-red-700"
                             >
                               Red flag: {session.red_flag_info.flags[0]}
                               {session.red_flag_info.flags.length > 1
