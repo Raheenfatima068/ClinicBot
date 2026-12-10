@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import {
-  Nunito_Sans,
+  Lora,
   Geist_Mono,
   Noto_Naskh_Arabic,
-  Fraunces,
+  Playfair_Display,
 } from "next/font/google";
 import "./globals.css";
 
-const jakarta = Nunito_Sans({
+const jakarta = Lora({
   variable: "--font-jakarta",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const poppins = Fraunces({
+const poppins = Playfair_Display({
   variable: "--font-heading",
   subsets: ["latin"],
   weight: ["500", "600", "700", "800"],
