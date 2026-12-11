@@ -130,3 +130,66 @@ html:has(.home){scroll-behavior:smooth;scroll-padding-top:80px}
 .home .links{gap:24px}
 .home .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px}
 .home .mock-actions span{display:flex;align-items:center;justify-content:center;min-height:48px}
+
+
+/* HOME NAV FIX - keep at the very bottom */
+.home .btn.menu{display:none}
+@media(max-width:900px){
+  .home .btn.nav-auth{display:none}
+  .home .btn.menu{display:inline-flex}
+}
+
+/* HOME ENLARGE - keep at the very bottom */
+.home nav .btn.menu{display:none!important}
+@media(max-width:900px){
+  .home nav .btn.nav-auth{display:none!important}
+  .home nav .btn.menu{display:inline-flex!important}
+}
+@media(min-width:1281px){
+  .home .wrap{max-width:1480px;padding:0 40px}
+  .home nav{height:92px}
+  .home .logo{font-size:34px}
+  .home .mark{width:46px;height:46px}
+  .home .links{font-size:21px;gap:30px}
+  .home .btn{font-size:20px;padding:14px 28px;min-height:56px}
+  .home .btn.lg{font-size:22px;padding:16px 32px}
+
+  .home .hero{padding:96px 0 112px}
+  .home .hero .wrap{gap:80px}
+  .home .hero h1{font-size:clamp(46px,5.4vw,84px)}
+  .home .hero p.lead{font-size:29px;max-width:46ch}
+  .home .cta-row{margin-top:40px}
+  .home .note{font-size:22px}
+
+  .home .mock-top span{font-size:19px}
+  .home .mock-body{padding:30px}
+  .home .mock-head b{font-size:26px}
+  .home .badge{font-size:18px}
+  .home .draft{font-size:19px}
+  .home .soap{font-size:23px;gap:12px}
+  .home .soap div{padding:14px 18px}
+  .home .soap b{font-size:19px}
+  .home .mock-actions span{font-size:21px;min-height:54px}
+
+  .home section{padding:104px 0}
+  .home .center{max-width:860px;margin-bottom:60px}
+  .home .center h2, .home .split h2{font-size:clamp(36px,3.8vw,56px)}
+  .home .center p{font-size:26px}
+  .home .feats{gap:26px}
+  .home .feat{padding:34px}
+  .home .feat h3{font-size:31px}
+  .home .feat p{font-size:23px}
+  .home .stepc h3{font-size:34px}
+  .home .stepc p{font-size:23px}
+  .home .split{gap:80px}
+  .home .split p{font-size:25px}
+  .home .checks li{font-size:23px}
+  .home .qr h3{font-size:34px}
+  .home .qr p{font-size:23px}
+  .home .card{padding:44px}
+  .home .card h3{font-size:38px}
+  .home .card p{font-size:24px}
+  .home footer li{font-size:22px}
+  .home footer h4{font-size:23px}
+  .home .disc{font-size:19px}
+}
