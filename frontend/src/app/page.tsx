@@ -83,6 +83,8 @@ export default function HomePage() {
             </div>
 
             <div className="mock" aria-label="Example of a clinical summary in ClinicBot">
+              <div className="mock-float" aria-hidden="true"><b>&#10003;</b> AI drafts, doctor decides</div>
+              <div className="mock-float two" aria-hidden="true"><b>&#10003;</b> QR-verified prescriptions</div>
               <div className="mock-top">
                 <i></i><i></i><i></i>
                 <span>Doctor dashboard · Session review</span>
@@ -107,6 +109,25 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        <div className="stats">
+          <div className="wrap">
+            <div className="stats-grid">
+              <div className="stat"><b>7</b><span>guided intake questions</span></div>
+              <div className="stat"><b>SOAP</b><span>structured clinical summaries</span></div>
+              <div className="stat"><b>Doctor</b><span>reviews every summary</span></div>
+              <div className="stat"><b>QR</b><span>verifiable prescriptions</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div className="trust">
+          <div className="wrap">
+            <Image className="tlogo" src="/logos/ptut.jpeg" alt="PTUT logo" width={56} height={56} />
+            <Image className="tlogo" src="/logos/astc.jpeg" alt="ASTC logo" width={56} height={56} />
+            <p className="trust-text"><b>Final Year Project</b> &middot; PTUT &middot; ASTC</p>
+          </div>
+        </div>
 
         <section id="about" style={{ paddingTop: 40 }}>
           <div className="wrap">
@@ -294,6 +315,17 @@ export default function HomePage() {
           </div>
         </section>
       </main>
+
+      <section className="cta-band">
+          <div className="wrap">
+            <h2>Ready for a smarter pre-consultation?</h2>
+            <p>Patients share their story first. Doctors review a clear summary and make the decision.</p>
+            <div className="cta-row">
+              <Link className="btn solid lg" href="/patient/register">Start as a patient</Link>
+              <Link className="btn lg" href="/login">Doctor login</Link>
+            </div>
+          </div>
+        </section>
 
       <footer id="contact">
         <div className="wrap">

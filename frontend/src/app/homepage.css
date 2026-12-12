@@ -193,3 +193,76 @@ html:has(.home){scroll-behavior:smooth;scroll-padding-top:80px}
   .home footer h4{font-size:23px}
   .home .disc{font-size:19px}
 }
+
+/* HOME POLISH - keep at the very bottom */
+.home .hero{position:relative;overflow:hidden;background:radial-gradient(circle at 6% 18%,rgba(3,105,161,.12) 0,transparent 34%),radial-gradient(circle at 94% 82%,rgba(56,189,248,.22) 0,transparent 38%),radial-gradient(rgba(3,105,161,.14) 1.3px,transparent 1.6px) 0 0/28px 28px,linear-gradient(180deg,#E8F6FD 0,#FFFFFF 100%)}
+.home .hero .wrap{position:relative;z-index:1}
+
+/* floating badges on the preview card */
+.home .mock{position:relative;overflow:visible}
+.home .mock-top{border-radius:20px 20px 0 0}
+.home .mock-float{position:absolute;top:-18px;right:20px;z-index:2;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#fff;border:1px solid #BFE3F5;box-shadow:0 10px 26px rgba(12,59,90,.18);font-weight:700;font-size:17px;color:var(--navy);white-space:nowrap}
+.home .mock-float b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#16A34A;color:#fff;font-size:14px}
+.home .mock-float.two{top:auto;right:auto;left:-30px;bottom:-20px;display:none}
+
+/* stats strip */
+.home .stats{position:relative;z-index:3;margin-top:-24px}
+.home .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid #D6E9F5;border-radius:22px;box-shadow:0 18px 44px rgba(12,59,90,.12);overflow:hidden}
+.home .stat{padding:26px 24px;text-align:center;border-left:1px solid #E3EEF6}
+.home .stat:first-child{border-left:0}
+.home .stat b{display:block;font-size:40px;line-height:1.1;color:var(--teal)}
+.home .stat span{display:block;margin-top:6px;font-size:18px;color:var(--muted,#4A6275)}
+
+/* trust row */
+.home .trust{padding:44px 0 0}
+.home .trust .wrap{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap}
+.home .trust-text{margin:0;font-size:19px;color:var(--muted,#4A6275);text-align:center}
+.home .trust-text b{color:var(--navy)}
+.home .tlogo{width:56px;height:56px;object-fit:contain;border-radius:50%;background:#fff;border:1px solid #D6E9F5}
+
+/* feature section variety */
+.home #features{background:linear-gradient(180deg,#FFFFFF 0,#F1F9FE 100%)}
+.home .feat{border-top:4px solid var(--teal);transition:transform .18s,box-shadow .18s}
+.home .feat:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(12,59,90,.12)}
+
+/* navy call-to-action band */
+.home .cta-band{position:relative;overflow:hidden;text-align:center;padding:84px 0;color:#fff;background:radial-gradient(circle at 85% 20%,rgba(56,189,248,.25) 0,transparent 40%),linear-gradient(135deg,#0C3B5A,#0A2F4A)}
+.home .cta-band h2{margin:0 0 14px;color:#fff;font-size:clamp(32px,3.6vw,52px)}
+.home .cta-band p{margin:0 auto;max-width:44rem;color:#CFE8F7;font-size:clamp(19px,1.8vw,26px)}
+.home .cta-band .cta-row{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:32px}
+.home .cta-band .btn.solid{background:#38BDF8;color:#0C3B5A;border-color:#38BDF8}
+.home .cta-band .btn.solid:hover{background:#7DD3FC}
+.home .cta-band .btn:not(.solid){color:#fff;border-color:rgba(255,255,255,.65)}
+.home .cta-band .btn:not(.solid):hover{background:rgba(255,255,255,.12)}
+
+@media(min-width:901px){
+  .home .hero{padding-bottom:140px}
+  .home .stats{margin-top:-70px}
+  .home .mock-float.two{display:flex}
+}
+@media(max-width:900px){
+  .home .stats-grid{grid-template-columns:1fr 1fr}
+  .home .stat{border-top:1px solid #E3EEF6}
+  .home .stat:nth-child(-n+2){border-top:0}
+  .home .stat:nth-child(3){border-left:0}
+}
+@media(min-width:1281px){
+  .home .stat{padding:34px 28px}
+  .home .stat b{font-size:50px}
+  .home .stat span{font-size:21px}
+  .home .mock-float{font-size:20px;padding:12px 20px}
+  .home .trust-text{font-size:22px}
+  .home .tlogo{width:64px;height:64px}
+  .home .cta-band{padding:110px 0}
+}
+
+/* HOME POLISH 2 - keep at the very bottom */
+.home .mock-float{top:0;right:24px;transform:translateY(-75%)}
+.home .mock-float.two{top:auto;right:auto;left:-30px;bottom:0;transform:translateY(75%)}
+
+.home .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:170px;background:linear-gradient(180deg,rgba(255,255,255,0) 0,#FFFFFF 100%);pointer-events:none;z-index:0}
+
+.home #about{padding-bottom:48px}
+
+/* HOME POLISH 3 - keep at the very bottom */
+.home .cta-band{background:radial-gradient(circle at 85% 15%,rgba(125,211,252,.35) 0,transparent 42%),linear-gradient(135deg,#0369A1 0,#0C4A7A 100%)}
