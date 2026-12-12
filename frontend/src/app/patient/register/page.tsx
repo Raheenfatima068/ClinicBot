@@ -38,6 +38,9 @@ function Mark({
 const inputClass =
   "w-full rounded-xl border border-slate-200 bg-slate-50 px-5 py-4 text-base text-slate-900 outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-[#0369A1] focus:bg-white focus:ring-4 focus:ring-sky-500/10";
 
+// The backend rejects passwords shorter than 12 characters.
+const MIN_PASSWORD_LENGTH = 12;
+
 const labelClass = "mb-2 block text-base font-semibold text-slate-700";
 
 const features = [
@@ -55,6 +58,27 @@ const features = [
   },
 ];
 
+function registrationErrorMessage(data: { detail?: unknown } | null): string {
+  const fallback = "Registration failed. Please try again.";
+  const detail = data?.detail;
+
+  if (typeof detail === "string" && detail) return detail;
+
+  if (Array.isArray(detail)) {
+    const messages = detail
+      .map((item) =>
+        item && typeof item === "object" && "msg" in item
+          ? String((item as { msg: unknown }).msg)
+          : ""
+      )
+      .filter(Boolean);
+
+    if (messages.length > 0) return messages.join(" ");
+  }
+
+  return fallback;
+}
+
 export default function PatientRegisterPage() {
   const router = useRouter();
 
@@ -70,7 +94,7 @@ export default function PatientRegisterPage() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  const passwordLongEnough = password.length >= 6;
+  const passwordLongEnough = password.length >= MIN_PASSWORD_LENGTH;
 
   async function handleRegister(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -83,8 +107,8 @@ export default function PatientRegisterPage() {
       return;
     }
 
-    if (password.length < 6) {
-      setError("Password must be at least 6 characters long.");
+    if (password.length < MIN_PASSWORD_LENGTH) {
+      setError(`Password must be at least ${MIN_PASSWORD_LENGTH} characters long.`);
       return;
     }
 
@@ -110,7 +134,7 @@ export default function PatientRegisterPage() {
 
       if (!response.ok) {
         throw new Error(
-          data.detail || "Registration failed. Please try again."
+          registrationErrorMessage(data)
         );
       }
 
@@ -376,8 +400,8 @@ export default function PatientRegisterPage() {
                     }`}
                   >
                     {passwordLongEnough
-                      ? "✓ At least 6 characters"
-                      : "Use at least 6 characters."}
+                      ? `✓ At least ${MIN_PASSWORD_LENGTH} characters`
+                      : `Use at least ${MIN_PASSWORD_LENGTH} characters.`}
                   </p>
                 </div>
 
