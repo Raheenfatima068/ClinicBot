@@ -36,7 +36,7 @@ function Mark({
 }
 
 const inputClass =
-  "w-full rounded-xl border border-slate-200 bg-slate-50 px-5 py-4 text-base text-slate-900 outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-[#0369A1] focus:bg-white focus:ring-4 focus:ring-sky-500/10";
+  "cb-input w-full rounded-xl border border-slate-200 bg-slate-50 px-5 py-4 text-base text-slate-900 outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-[#0369A1] focus:bg-white focus:ring-4 focus:ring-sky-500/10";
 
 // The backend rejects passwords shorter than 12 characters.
 const MIN_PASSWORD_LENGTH = 12;
@@ -158,6 +158,14 @@ export default function PatientRegisterPage() {
 
   return (
     <main className="min-h-screen bg-[#E8F6FD]">
+      <style>{`
+        html body input.cb-input.cb-input.cb-input,
+        html body input.cb-input.cb-input.cb-input:-webkit-autofill {
+          font-size: 16px !important;
+          line-height: 1.4 !important;
+          font-family: inherit !important;
+        }
+      `}</style>
       <div className="grid min-h-screen lg:grid-cols-2">
 
         {/* ================= BRANDING PANEL ================= */}
