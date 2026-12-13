@@ -1298,7 +1298,7 @@ export default function PatientIntakePage() {
   );
 
   return (
-    <main className="min-h-screen bg-[#E8F6FD] text-slate-800">
+    <main className="min-h-screen bg-[#E8F6FD] text-slate-800 [zoom:1.1] lg:[zoom:1.2]">
       {/* Top navigation */}
       <header className="sticky top-0 z-20 border-b border-sky-100/80 bg-white/95 shadow-sm backdrop-blur">
         <div className="mx-auto flex max-w-[1800px] items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
