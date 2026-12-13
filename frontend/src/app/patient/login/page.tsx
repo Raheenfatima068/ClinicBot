@@ -39,7 +39,7 @@ function Mark({
 }
 
 const inputClass =
-  "w-full rounded-xl border border-slate-200 bg-slate-50 px-5 py-4 text-base text-slate-900 outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-[#0369A1] focus:bg-white focus:ring-4 focus:ring-sky-500/10";
+  "w-full rounded-xl border border-slate-200 bg-slate-50 px-5 py-4 text-base text-slate-900 outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-[#0369A1] focus:bg-white focus:ring-4 focus:ring-sky-500/10 [&:-webkit-autofill]:!text-[16px] [&:-webkit-autofill]:[-webkit-text-fill-color:#0F172A] [&:-webkit-autofill]:[box-shadow:0_0_0_1000px_#F8FAFC_inset]";
 
 const labelClass = "mb-2 block text-base font-semibold text-slate-700";
 

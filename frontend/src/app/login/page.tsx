@@ -66,7 +66,7 @@ function Mark({
 }
 
 const inputClass =
-  "w-full rounded-xl border border-slate-200 bg-slate-50 py-4 pl-14 pr-5 text-base text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#0369A1] focus:bg-white focus:ring-4 focus:ring-sky-500/10 disabled:opacity-60";
+  "w-full rounded-xl border border-slate-200 bg-slate-50 py-4 pl-14 pr-5 text-base text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#0369A1] focus:bg-white focus:ring-4 focus:ring-sky-500/10 disabled:opacity-60 [&:-webkit-autofill]:!text-[16px] [&:-webkit-autofill]:[-webkit-text-fill-color:#0F172A] [&:-webkit-autofill]:[box-shadow:0_0_0_1000px_#F8FAFC_inset]";
 
 const labelClass = "mb-2 block text-base font-semibold text-slate-700";
 
@@ -205,7 +205,7 @@ export default function LoginPage() {
           <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full border border-white/10" />
           <div className="absolute -right-12 -top-12 h-56 w-56 rounded-full border border-white/10" />
 
-          <div className="relative z-10 flex w-full flex-col justify-between p-12 xl:p-16">
+          <div className="relative z-10 flex w-full flex-col justify-between gap-8 p-10 xl:p-12">
 
             {/* Logo */}
             <Link href="/" className="flex w-fit items-center gap-3 text-white">
@@ -221,13 +221,13 @@ export default function LoginPage() {
             {/* Main Content */}
             <div className="max-w-xl">
 
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/10 px-4 py-2 text-base font-medium text-sky-200">
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/10 px-4 py-2 text-base font-medium text-sky-200">
                 <span className="h-2 w-2 rounded-full bg-sky-300" />
                 Smarter Clinical Workflows
               </div>
 
               <h2
-                className="font-bold leading-tight text-white !text-[length:clamp(38px,3.4vw,60px)]"
+                className="font-bold leading-tight text-white !text-[length:clamp(36px,3vw,52px)]"
                 style={{ color: "#FFFFFF", lineHeight: 1.12 }}
               >
                 Better patient
@@ -237,64 +237,64 @@ export default function LoginPage() {
                 Better clinical care.
               </h2>
 
-              <p className="mt-6 max-w-lg text-lg leading-8 text-slate-300">
+              <p className="mt-5 max-w-lg text-lg leading-7 text-slate-300">
                 Simplify patient intake, organize medical information,
                 and help healthcare professionals prepare for more
                 meaningful consultations.
               </p>
 
               {/* Feature cards */}
-              <div className="mt-9 space-y-4">
+              <div className="mt-7 space-y-3">
 
-                <div className="flex items-center gap-5 rounded-2xl border border-white/15 bg-white/10 p-5">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-sky-400/20 text-sky-200">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-7 w-7">
+                <div className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/10 p-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-sky-400/20 text-sky-200">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-6 w-6">
                       <path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-3" />
                       <path d="M8 3h8v4H8zM7 12h10M7 16h7" />
                     </svg>
                   </div>
 
                   <div>
-                    <h3 className="text-xl font-semibold text-white">
+                    <h3 className="text-lg font-semibold text-white">
                       Smart Patient Intake
                     </h3>
-                    <p className="mt-1 text-base leading-7 text-slate-300">
+                    <p className="mt-1 text-base leading-6 text-slate-300">
                       Structured collection of patient information.
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-5 rounded-2xl border border-white/15 bg-white/10 p-5">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-sky-400/20 text-sky-200">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-7 w-7">
+                <div className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/10 p-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-sky-400/20 text-sky-200">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-6 w-6">
                       <path d="M12 3v18M3 12h18" />
                       <path d="m5 5 14 14M19 5 5 19" opacity=".45" />
                     </svg>
                   </div>
 
                   <div>
-                    <h3 className="text-xl font-semibold text-white">
+                    <h3 className="text-lg font-semibold text-white">
                       AI-Assisted Summaries
                     </h3>
-                    <p className="mt-1 text-base leading-7 text-slate-300">
+                    <p className="mt-1 text-base leading-6 text-slate-300">
                       Organized clinical summaries for doctor review.
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-5 rounded-2xl border border-white/15 bg-white/10 p-5">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-sky-400/20 text-sky-200">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-7 w-7">
+                <div className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/10 p-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-sky-400/20 text-sky-200">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-6 w-6">
                       <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
                       <path d="m9 12 2 2 4-4" />
                     </svg>
                   </div>
 
                   <div>
-                    <h3 className="text-xl font-semibold text-white">
+                    <h3 className="text-lg font-semibold text-white">
                       Role-Based Access
                     </h3>
-                    <p className="mt-1 text-base leading-7 text-slate-300">
+                    <p className="mt-1 text-base leading-6 text-slate-300">
                       Dedicated workspaces for every user role.
                     </p>
                   </div>
@@ -328,9 +328,8 @@ export default function LoginPage() {
                 </p>
               </div>
 
-              <p className="mt-4 text-sm leading-5 text-slate-400">
-                ClinicBot · Clinical Intake Agent · Supporting healthcare
-                professionals through smarter workflows.
+              <p className="mt-3 text-sm leading-5 text-slate-300">
+                © 2026 ClinicBot · Clinical Intake Agent
               </p>
             </div>
 
