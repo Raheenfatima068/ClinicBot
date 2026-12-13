@@ -1303,36 +1303,29 @@ export default function PatientIntakePage() {
       <header className="sticky top-0 z-20 border-b border-sky-100/80 bg-white/95 shadow-sm backdrop-blur">
         <div className="mx-auto flex max-w-[1800px] items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sky-700 text-white shadow-sm">
-              <svg
-                viewBox="0 0 24 24"
+            <svg
+              className="h-11 w-11"
+              viewBox="0 0 64 64"
+              role="img"
+              aria-label="ClinicBot logo"
+            >
+              <rect x="2" y="3" width="60" height="46" rx="16" fill="#0369A1" />
+              <path d="M14 44 L9 61 L31 46 Z" fill="#0369A1" />
+              <polyline
+                points="12,26 22,26 28,13 36,38 42,26 52,26"
                 fill="none"
-                className="h-6 w-6"
-                aria-hidden="true"
-              >
-                <path
-                  d="M12 3v18M3 12h18"
-                  stroke="currentColor"
-                  strokeWidth="2.6"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M7 7.5c1.2-1.2 2.8-1.8 5-1.8s3.8.6 5 1.8"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  opacity=".65"
-                />
-              </svg>
-            </div>
-            <div>
-              <p className="text-xl font-extrabold tracking-tight text-slate-900">
-                Clinic<span className="text-sky-700">Bot</span>
-              </p>
-              <p className="text-xs font-medium tracking-wide text-slate-500">
-                CLINICAL INTAKE AGENT
-              </p>
-            </div>
+                stroke="#FFFFFF"
+                strokeWidth="4.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <span
+              className="text-2xl font-extrabold leading-none tracking-tight"
+              style={{ color: "#0C3B5A" }}
+            >
+              Clinic<span style={{ color: "#0369A1" }}>Bot</span>
+            </span>
           </div>
 
           <div className="flex items-center gap-3">
