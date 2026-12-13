@@ -1206,7 +1206,7 @@ export default function DoctorDashboard() {
 
           {/* ANALYTICS PANELS */}
 
-          <div className="lists-wide mb-8 grid grid-cols-1 gap-6">
+          <div className="lists-wide mb-8 grid grid-cols-1 gap-6 min-[1700px]:grid-cols-2">
             {/* COMMON COMPLAINTS */}
 
             <section className={`rounded-2xl border p-5 sm:p-6 ${surface} ${cardShadow}`}>
