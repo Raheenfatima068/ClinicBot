@@ -1062,7 +1062,6 @@ select:focus-visible {
 /* Custom light backgrounds */
 .clinicbot-dark .bg-\[\#F5F0E6\],
 .clinicbot-dark .bg-\[\#F3F7F4\] {
-  background-color: #111827 !important;
 }
 
 /* Keep sidebar dark */
@@ -1883,10 +1882,8 @@ input[placeholder^="Search"] {
 }
 
 .lg\:pl-\[300px\] {
-  background-color: #F8FAFC !important;
 }
 .clinicbot-dark .lg\:pl-\[300px\] {
-  background-color: #111827 !important;
 }
 
 
@@ -1944,7 +1941,6 @@ html body :is(h1, h2, h3) {
 .lg\:pl-\[300px\].lg\:pl-\[300px\].lg\:pl-\[300px\] p:not(table p) {
   font-size: var(--t-desc) !important;
   line-height: 1.6 !important;
-  color: #334155 !important;
 }
 .clinicbot-dark .lg\:pl-\[300px\].lg\:pl-\[300px\].lg\:pl-\[300px\] p:not(table p) {
   color: #CBD5E1 !important;
@@ -1972,5 +1968,4 @@ html body :is(code, pre, kbd, samp) {
 }
 
 html:not(.clinicbot-dark) body:not(.clinicbot-dark) {
-  background-color: #F8FAFC !important;
 }
